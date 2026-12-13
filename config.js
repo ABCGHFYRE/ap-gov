@@ -11,6 +11,6 @@ window.APGOV_CONFIG = {
     messagingSenderId: "1094284242299",
     appId: "1:1094284242299:web:899e10a6a96d9f75b221de"
   },
-  recaptchaEnterpriseKey: "",   // reCAPTCHA Enterprise site key used for App Check
+  recaptchaEnterpriseKey: "6LcX4EYuAAAAAJOT_8pSej-IRtia6XyFBfTJXNo0",   // reCAPTCHA Enterprise site key used for App Check
   model: "gemini-3.8-flash"     // free-tier Gemini model (no billing required)
 };
