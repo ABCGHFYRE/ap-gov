@@ -264,6 +264,7 @@ header .sub{animation:rise .5s .08s var(--out) both}
 .fpart textarea[readonly]{opacity:.65}
 .wc{justify-self:end;font:600 11.5px/1 var(--mono);color:var(--muted)}
 .ferr{margin-top:14px;color:var(--nay);font-weight:600;font-size:14.5px}
+.ferr-d{display:block;margin-top:6px;font:500 12px/1.45 var(--mono);color:var(--muted);overflow-wrap:anywhere}
 .fnote{margin-top:12px}
 .btn.loading{position:relative;overflow:hidden}
 .btn.loading::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sheen 1.2s linear infinite}
@@ -1142,7 +1143,9 @@ function renderFrq(){
     try{const r=await gradeAI(f,ans0());FQ.res=r;FQ.view="result";renderFrq();scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
     catch(e){console.warn("FRQ grading failed:",e);
       P.querySelectorAll("textarea").forEach(t=>t.readOnly=false);g.disabled=false;g.classList.remove("loading");g.textContent="Grade with AI";
-      err(aiErr(e)+" You can still check it with the rubric.")}
+      err(aiErr(e)+" You can still check it with the rubric.");
+      const d=String((e&&(e.code?e.code+": ":"")+(e.message||""))||e).replace(/AIzaSy[\w-]+/g,"…").slice(0,400);
+      const x=document.createElement("small");x.className="ferr-d";x.textContent="Details: "+d;$("#f-err").appendChild(x)}
     finally{FQ.busy=false}
   });
 }
