@@ -736,6 +736,24 @@ const GUIDE={"found":{"tag":"Topic 1.1","points":["<b>Natural rights</b>: Locke 
 
 /* ---------- FRQ data ---------- */
 const FRQS=[
+{id:"arts",type:"Short answer",mins:15,title:"From the Articles to the Bill of Rights",
+ stim:"",
+ lead:"Respond to A, B, and C below.",
+ parts:[
+  {id:"A",ask:"Describe one weakness of the national government under the Articles of Confederation."},
+  {id:"B",ask:"Explain how the Constitution addressed the weakness you described in part A."},
+  {id:"C",ask:"Explain how the debate over ratifying the Constitution led to the Bill of Rights."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Describes a specific weakness of the Articles: Congress couldn’t tax (only request money); no executive to enforce laws; no national courts; no power to regulate interstate commerce; no national currency (states printed money); couldn’t draft soldiers; passing laws needed 9 of 13 states; amending needed all 13; one vote per state in a unicameral Congress.",
+   accept:["Congress had no power to tax, so it could only ask the states for money and couldn’t pay its debts."],
+   sample:"Under the Articles, Congress had no power to tax. It could only ask the states for money, and many refused, so the national government couldn’t pay its debts or its soldiers."},
+  {id:"B",part:"B",label:"Part B",crit:"Explains how the Constitution fixed the SAME weakness named in part A, e.g., Article I gives Congress the power to lay and collect taxes; Article II creates a President to enforce laws; Article III creates a Supreme Court; the commerce clause lets Congress regulate interstate trade; Congress can coin money; laws pass by majority votes; Article V allows amendments with 2/3 and 3/4 instead of unanimity.",
+   accept:["Article I gave Congress the power to lay and collect taxes, so the national government could raise its own money instead of asking the states."],
+   sample:"Article I, Section 8 of the Constitution gives Congress the power to lay and collect taxes. Now the national government could raise its own revenue directly, so it could pay debts and fund an army without depending on the states."},
+  {id:"C",part:"C",label:"Part C",crit:"Explains that Anti-Federalists feared the strong new national government would threaten individual liberties and opposed ratification without a bill of rights, so Federalists promised to add one; the first ten amendments were adopted in 1791 to win support and protect rights from the national government.",
+   accept:["Anti-Federalists refused to support the Constitution unless individual rights were protected, so Federalists agreed to add a bill of rights, which became the first ten amendments in 1791."],
+   sample:"Anti-Federalists worried that a powerful national government would take away individual liberties, and several states wouldn’t ratify without written protections. To win their support, Federalists promised to add a bill of rights, and Madison wrote the first ten amendments, ratified in 1791."}]},
+
 {id:"mj",type:"Concept application",mins:20,title:"A state legalizes marijuana",
  stim:`<p>Suppose a state legislature passes a law allowing adults to buy marijuana at licensed stores. The federal Controlled Substances Act still lists marijuana as an illegal drug.</p>
  <p>Federal officials warn that the state could lose some federal law enforcement grants if it doesn’t help enforce federal drug laws. State leaders reply that regulating health and safety is their decision, and the state’s own police will not arrest people who follow state law.</p>`,
@@ -755,6 +773,87 @@ const FRQS=[
    accept:["The 10th Amendment reserves police powers over health and safety to the states, so the state can set its own marijuana rules; federal agents, not state police, must enforce the federal ban."],
    sample:"Under federalism, the 10th Amendment reserves powers not given to the national government to the states, including police powers over health and safety. The state used those powers to regulate marijuana, and because enforcing federal law is the job of federal agents, the state’s police can choose not to arrest people who follow state law."}]},
 
+{id:"grants",type:"Quantitative analysis",mins:20,title:"Federal grants to the states",
+ stim:`<figure class="qa"><figcaption><b>Federal grants to state and local governments, by type (billions of dollars)</b><span>Hypothetical data for practice</span></figcaption>
+ <div class="qa-chart" role="img" aria-label="Grouped bar chart. 1990: categorical 120, block 15. 2000: categorical 230, block 30. 2010: categorical 470, block 50. 2020: categorical 700, block 65.">
+ ${[["1990",120,15],["2000",230,30],["2010",470,50],["2020",700,65]].map(([y,c,k])=>`<div class="qa-row"><span class="qa-y">${y}</span><span class="qa-track"><i class="qa-d" data-w="${Math.round(c/800*100)}"></i></span><b>${c}</b></div><div class="qa-row"><span class="qa-y"></span><span class="qa-track"><i class="qa-u" data-w="${Math.round(k/800*100)}"></i></span><b>${k}</b></div>`).join("")}
+ </div>
+ <div class="qa-key"><span><i class="qa-d"></i>Categorical grants</span><span><i class="qa-u"></i>Block grants</span></div></figure>`,
+ lead:"Use the bar chart to answer A, B, C, and D.",
+ parts:[
+  {id:"A",ask:"Identify the type of grant that received more federal money in every year shown."},
+  {id:"B",ask:"Describe a trend in the data."},
+  {id:"C",ask:"Draw a conclusion about why the national government gives much more money through that type of grant."},
+  {id:"D",ask:"Explain how block grants relate to the idea of devolution."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Identifies categorical grants.",accept:["Categorical grants"],sample:"Categorical grants."},
+  {id:"B",part:"B",label:"Part B",crit:"Describes an accurate trend: both types of grants increased over time; categorical grants grew much faster (from 120 to 700 billion) than block grants (15 to 65 billion); or the gap between them widened.",
+   accept:["Both kinds of grants went up every decade, but categorical grants grew much faster, so the gap between them got bigger."],
+   sample:"Both types of grants increased every decade, but categorical grants grew much faster, from $120 billion in 1990 to $700 billion in 2020, while block grants only rose from $15 billion to $65 billion."},
+  {id:"C",part:"C",label:"Part C",crit:"Draws a reasonable conclusion: categorical grants come with strings attached (specific purposes and conditions), so they let the national government control how states use the money and influence state policy; the national government therefore prefers them.",
+   accept:["The national government prefers categorical grants because the strings attached let it control how states spend the money and push its own policy goals."],
+   sample:"The national government gives more through categorical grants because they come with strings attached. It can require states to use the money for specific purposes and meet federal conditions, which lets Congress shape state policy."},
+  {id:"D",part:"D",label:"Part D",crit:"Explains that block grants give states broad flexibility over how to spend money in a general policy area, shifting decision-making power from the national government to the states, which is devolution (e.g., the 1996 welfare reform turned welfare into a block grant).",
+   accept:["Block grants let states decide how to spend money in a broad area, which shifts power back to the states, like the 1996 welfare reform that made welfare a block grant."],
+   sample:"Devolution means shifting power from the national government back to the states. Block grants do this by giving states money for a broad area with few rules, so states decide how to use it, like the 1996 welfare reform that turned welfare into a block grant run by the states."}]},
+
+{id:"raich",type:"SCOTUS comparison",mins:20,title:"Gonzales v. Raich (2005) and U.S. v. Lopez",
+ stim:`<p>California’s Compassionate Use Act (1996) allows seriously ill patients to use marijuana with a doctor’s recommendation. Angel Raich and Diane Monson used marijuana that was grown at home or given to them for free, and it never crossed state lines. In 2002, federal agents seized and destroyed Monson’s plants under the federal Controlled Substances Act.</p>
+ <p>Raich and Monson sued, arguing that Congress had no power to regulate marijuana that was never bought, sold, or moved between states. In <i>Gonzales v. Raich</i> (2005), the Supreme Court ruled 6–3 that Congress <b>could</b> ban homegrown marijuana, because all such marijuana, taken together, substantially affects the national market for the drug.</p>`,
+ lead:"Based on the information above, respond to A, B, and C below.",
+ parts:[
+  {id:"A",ask:"Identify the constitutional clause that is common to both Gonzales v. Raich (2005) and United States v. Lopez (1995)."},
+  {id:"B",ask:"Based on the constitutional clause identified in part A, explain why the facts of Gonzales v. Raich led to a different holding than the holding in United States v. Lopez."},
+  {id:"C",ask:"Explain how the holding in Gonzales v. Raich affects the balance of power between the national government and the states."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Identifies the commerce clause (Article I, Section 8: Congress’s power to regulate interstate commerce).",accept:["The commerce clause"],sample:"The commerce clause."},
+  {id:"B1",part:"B",label:"Part B, point 1",crit:"Describes the facts or holding of United States v. Lopez: the Court struck down the Gun-Free School Zones Act because carrying a gun near a school is not economic activity, so it was beyond Congress’s commerce clause power.",
+   accept:["In Lopez, the Court ruled that carrying a gun in a school zone isn’t economic activity, so Congress couldn’t ban it under the commerce clause."],
+   sample:"In United States v. Lopez, the Court struck down the Gun-Free School Zones Act because having a gun near a school is not an economic activity and doesn’t substantially affect interstate commerce."},
+  {id:"B2",part:"B",label:"Part B, point 2",crit:"Explains why Raich’s facts led to a different holding: growing marijuana is economic activity tied to a national market, so homegrown marijuana, taken together, substantially affects interstate commerce, unlike carrying a gun near a school.",
+   accept:["Growing marijuana is economic activity; even homegrown plants, added together, affect the national drug market, so Congress could regulate them, unlike guns near schools in Lopez."],
+   sample:"In Raich, the activity was producing a product that has a national market. Even marijuana grown at home for personal use, when added together, affects supply and demand across state lines, so it was economic activity Congress could reach. Carrying a gun near a school in Lopez had no such connection to a market."},
+  {id:"C",part:"C",label:"Part C",crit:"Explains that Raich expanded (or kept broad) national power under the commerce clause, limiting states’ ability to set their own policy, e.g., California’s medical marijuana law could not protect patients from federal enforcement.",
+   accept:["Raich strengthened national power because Congress’s commerce power can override state medical marijuana laws, reducing state control."],
+   sample:"Raich shifted the balance toward the national government. It meant Congress’s commerce power reaches even local, noncommercial activity, so California’s medical marijuana law couldn’t protect patients from federal law, limiting the states’ power to set their own policies."}]},
+
+{id:"pres2",type:"Short answer",mins:15,title:"Presidential power and its limits",
+ stim:"",
+ lead:"Respond to A, B, and C below.",
+ parts:[
+  {id:"A",ask:"Describe one formal (constitutional) power of the President."},
+  {id:"B",ask:"Explain how Congress can limit the power you described in part A."},
+  {id:"C",ask:"Explain how Presidents have used informal powers to expand presidential power."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Describes a formal power from Article II: veto; commander in chief; making treaties; appointing officials and judges; pardons and reprieves; receiving ambassadors; State of the Union / recommending legislation; calling Congress into special session.",
+   accept:["The President can veto bills passed by Congress, sending them back unsigned."],
+   sample:"One formal power is the veto. The President can reject a bill passed by Congress by refusing to sign it and returning it with objections."},
+  {id:"B",part:"B",label:"Part B",crit:"Explains a congressional check on the SAME power named in part A, e.g., veto → override with 2/3 of both houses; treaties → Senate must ratify by 2/3; appointments → Senate confirmation by majority; commander in chief → Congress declares war, funds the military (power of the purse), War Powers Resolution; pardons → impeachment for abuse, or constitutional amendment.",
+   accept:["Congress can override a veto with a two-thirds vote in both the House and the Senate."],
+   sample:"Congress can override a veto with a two-thirds vote in both the House and the Senate. Then the bill becomes law even though the President rejected it."},
+  {id:"C",part:"C",label:"Part C",crit:"Explains how informal powers expand presidential power: executive orders (act without Congress, with the force of law); executive agreements (deal with foreign leaders without Senate ratification); signing statements (shape how laws are enforced); bully pulpit / going public (pressure Congress through public opinion); executive privilege. Must explain how it increases power, not just name it.",
+   accept:["Presidents use executive orders to direct agencies and make policy without waiting for Congress to pass a law, which expands their power."],
+   sample:"Presidents use executive agreements to make deals with foreign leaders without the two-thirds Senate approval that a treaty needs, and executive orders to direct how agencies carry out laws. Both let Presidents act on their own when Congress won’t, expanding presidential power beyond what Article II lists."}]},
+
+{id:"veto",type:"Concept application",mins:20,title:"A minimum wage bill and a veto",
+ stim:`<p>Suppose the House passes a bill to raise the federal minimum wage. In the Senate, members of the minority party use unlimited debate to block a vote. After weeks of negotiation, 61 senators vote to end debate, and the bill passes the Senate.</p>
+ <p>The President, who belongs to the party that controls neither chamber of Congress, vetoes the bill, saying it will hurt small businesses. Leaders in Congress announce they will try to make the bill a law anyway.</p>`,
+ lead:"After reading the scenario, respond to A, B, and C below.",
+ parts:[
+  {id:"A",ask:"Describe the procedure the Senate used to end the delay of the bill."},
+  {id:"B",ask:"In the context of the scenario, explain how Congress could still make the bill a law after the President’s veto."},
+  {id:"C",ask:"In the context of the scenario, explain how divided government affects the relationship between the President and Congress."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Describes cloture: a vote of at least 60 senators to end a filibuster (unlimited debate) and move to a vote.",
+   accept:["The Senate used cloture, a vote by 60 or more senators to end the filibuster and limit debate."],
+   sample:"The Senate used cloture. The minority was filibustering, using unlimited debate to delay a vote, and a cloture vote of at least 60 senators (here, 61) ended the debate so the bill could be voted on."},
+  {id:"B",part:"B",label:"Part B",crit:"Explains that Congress can override the veto with a two-thirds vote in BOTH the House and the Senate, connected to the scenario (e.g., congressional leaders would need 2/3 in each chamber to make the minimum wage bill law without the President’s signature).",
+   accept:["Congress could override the veto if two-thirds of the House and two-thirds of the Senate vote for the bill again, making it law without the President."],
+   sample:"Congress could override the President’s veto. If two-thirds of the House and two-thirds of the Senate vote to pass the minimum wage bill again, it becomes law without the President’s signature, which is a check on the President’s veto power."},
+  {id:"C",part:"C",label:"Part C",crit:"Explains how divided government (the President’s party doesn’t control Congress) increases conflict or gridlock, connected to the scenario, e.g., the opposing-party Congress passes bills the President opposes, leading to more vetoes, harder override fights, blocked nominees, or less cooperation.",
+   accept:["Because the other party controls Congress, it passes bills like this one that the President opposes, so the President uses the veto more, and the two branches are more likely to be gridlocked."],
+   sample:"In divided government, the party that controls Congress has different priorities from the President. That’s why Congress passed a minimum wage increase the President opposed, and the President responded with a veto. This kind of partisan conflict makes gridlock more likely, since neither side can easily get its agenda passed."}]},
+
 {id:"edu",type:"Concept application",mins:20,title:"A new President and the Department of Education",
  stim:`<p>Suppose a newly elected President promises to reduce federal involvement in schools. She appoints a new Secretary of Education, who orders the department to shrink several grant programs.</p>
  <p>Many career employees in the department, who have worked there through several administrations, keep processing grants under the old procedures, and the changes move slowly. Some staff point out that the current appropriations law still requires the money to be spent on those programs.</p>`,
@@ -773,6 +872,25 @@ const FRQS=[
   {id:"C",part:"C",label:"Part C",crit:"Explains that Congress decides through appropriations how much money the department receives and what it must be spent on, so the President cannot simply cancel or shrink programs Congress has funded; Congress could also refuse to pass the cuts she wants.",
    accept:["Because Congress passed an appropriations law that funds the grant programs, the department has to spend that money, and the President can’t shrink the programs unless Congress changes the law."],
    sample:"Congress controls the power of the purse through appropriations bills. Since the current appropriations law requires the grant money to be spent, the President cannot simply shrink the programs on her own. She would need Congress to pass a new spending law, and Congress could refuse."}]},
+
+{id:"court",type:"Concept application",mins:20,title:"The Court strikes down a retirement law",
+ stim:`<p>Suppose Congress passes a law requiring all federal judges to retire at age 70. A group of federal judges sues, arguing the law violates Article III of the Constitution. The case reaches the Supreme Court, which rules 5–4 that the law is unconstitutional.</p>
+ <p>Several members of Congress criticize the ruling. Some propose limiting the kinds of cases the Supreme Court is allowed to hear; others want to change the Constitution itself.</p>`,
+ lead:"After reading the scenario, respond to A, B, and C below.",
+ parts:[
+  {id:"A",ask:"Describe the power the Supreme Court used in the scenario."},
+  {id:"B",ask:"In the context of the scenario, explain how the Constitution protects the independence of federal judges."},
+  {id:"C",ask:"In the context of the scenario, explain one way Congress could respond to limit the impact of the Court’s decision."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Describes judicial review: the power of courts to declare a law or government action unconstitutional (established in Marbury v. Madison).",
+   accept:["Judicial review, the power to strike down laws that violate the Constitution, which comes from Marbury v. Madison."],
+   sample:"The Court used judicial review, the power to declare a law passed by Congress unconstitutional and void. This power was established in Marbury v. Madison (1803)."},
+  {id:"B",part:"B",label:"Part B",crit:"Explains a constitutional protection for judicial independence, tied to the scenario: Article III says judges serve “during good behavior” (effectively life terms, removable only by impeachment) and their pay can’t be reduced, so Congress can’t force them out (like a mandatory retirement age) or pressure them, letting them rule without fear. Federalist No. 78 reasoning is acceptable.",
+   accept:["Article III gives judges life terms during good behavior and says their pay can’t be cut, so Congress can’t push them off the bench with a retirement law or punish them for unpopular rulings."],
+   sample:"Article III says federal judges hold their offices “during good behaviour,” which means they serve for life unless impeached and removed, and their salaries can’t be lowered while they serve. A forced retirement age would let Congress remove judges another way, so the Court protected life tenure, which lets judges decide cases without political pressure."},
+  {id:"C",part:"C",label:"Part C",crit:"Explains a valid congressional response connected to the scenario: proposing a constitutional amendment (2/3 of both houses, ratified by 3/4 of states) to allow a retirement age; or removing the Court’s jurisdiction over such cases (court stripping); or other valid checks such as using confirmations to shape the Court. Must explain how it limits the decision’s impact.",
+   accept:["Congress could propose a constitutional amendment allowing a mandatory retirement age; if 2/3 of both houses and 3/4 of the states approve, the ruling no longer applies."],
+   sample:"Congress could propose a constitutional amendment that allows a mandatory retirement age for federal judges. If two-thirds of both houses propose it and three-fourths of the states ratify it, the amendment would override the Court’s decision, because the Court interprets the Constitution and an amendment changes it."}]},
 
 {id:"hear",type:"Quantitative analysis",mins:20,title:"Oversight hearings and divided government",
  stim:`<figure class="qa"><figcaption><b>Congressional oversight hearings on executive agencies, by two-year Congress</b><span>Hypothetical data for practice</span></figcaption>
@@ -796,87 +914,7 @@ const FRQS=[
    sample:"Oversight is partly political. When the party opposed to the President controls at least one chamber, its committee chairs have an incentive to investigate and criticize the administration’s agencies. When the President’s own party controls Congress, its members protect their President and hold fewer hearings."},
   {id:"D",part:"D",label:"Part D",crit:"Explains how a specific non-hearing tool lets Congress influence agencies: appropriations/power of the purse (increase, cut, or restrict funding), authorization bills (create, change, or end programs/agencies), passing laws that narrow agency discretion, Senate confirmation of agency heads, or investigations by the Government Accountability Office (GAO).",
    accept:["Through appropriations, Congress can cut an agency’s budget or ban money from being spent on a program it opposes, which forces the agency to change course."],
-   sample:"Congress could use the power of the purse. In appropriations bills, it can cut an agency’s budget or forbid spending on a specific activity, so the agency has to change what it does whether or not it agrees."}]},
-
-{id:"raich",type:"SCOTUS comparison",mins:20,title:"Gonzales v. Raich (2005) and U.S. v. Lopez",
- stim:`<p>California’s Compassionate Use Act (1996) allows seriously ill patients to use marijuana with a doctor’s recommendation. Angel Raich and Diane Monson used marijuana that was grown at home or given to them for free, and it never crossed state lines. In 2002, federal agents seized and destroyed Monson’s plants under the federal Controlled Substances Act.</p>
- <p>Raich and Monson sued, arguing that Congress had no power to regulate marijuana that was never bought, sold, or moved between states. In <i>Gonzales v. Raich</i> (2005), the Supreme Court ruled 6–3 that Congress <b>could</b> ban homegrown marijuana, because all such marijuana, taken together, substantially affects the national market for the drug.</p>`,
- lead:"Based on the information above, respond to A, B, and C below.",
- parts:[
-  {id:"A",ask:"Identify the constitutional clause that is common to both Gonzales v. Raich (2005) and United States v. Lopez (1995)."},
-  {id:"B",ask:"Based on the constitutional clause identified in part A, explain why the facts of Gonzales v. Raich led to a different holding than the holding in United States v. Lopez."},
-  {id:"C",ask:"Explain how the holding in Gonzales v. Raich affects the balance of power between the national government and the states."}],
- points:[
-  {id:"A",part:"A",label:"Part A",crit:"Identifies the commerce clause (Article I, Section 8: Congress’s power to regulate interstate commerce).",accept:["The commerce clause"],sample:"The commerce clause."},
-  {id:"B1",part:"B",label:"Part B, point 1",crit:"Describes the facts or holding of United States v. Lopez: the Court struck down the Gun-Free School Zones Act because carrying a gun near a school is not economic activity, so it was beyond Congress’s commerce clause power.",
-   accept:["In Lopez, the Court ruled that carrying a gun in a school zone isn’t economic activity, so Congress couldn’t ban it under the commerce clause."],
-   sample:"In United States v. Lopez, the Court struck down the Gun-Free School Zones Act because having a gun near a school is not an economic activity and doesn’t substantially affect interstate commerce."},
-  {id:"B2",part:"B",label:"Part B, point 2",crit:"Explains why Raich’s facts led to a different holding: growing marijuana is economic activity tied to a national market, so homegrown marijuana, taken together, substantially affects interstate commerce, unlike carrying a gun near a school.",
-   accept:["Growing marijuana is economic activity; even homegrown plants, added together, affect the national drug market, so Congress could regulate them, unlike guns near schools in Lopez."],
-   sample:"In Raich, the activity was producing a product that has a national market. Even marijuana grown at home for personal use, when added together, affects supply and demand across state lines, so it was economic activity Congress could reach. Carrying a gun near a school in Lopez had no such connection to a market."},
-  {id:"C",part:"C",label:"Part C",crit:"Explains that Raich expanded (or kept broad) national power under the commerce clause, limiting states’ ability to set their own policy, e.g., California’s medical marijuana law could not protect patients from federal enforcement.",
-   accept:["Raich strengthened national power because Congress’s commerce power can override state medical marijuana laws, reducing state control."],
-   sample:"Raich shifted the balance toward the national government. It meant Congress’s commerce power reaches even local, noncommercial activity, so California’s medical marijuana law couldn’t protect patients from federal law, limiting the states’ power to set their own policies."}]},
-
-{id:"fedarg",type:"Argument essay",mins:40,essay:true,title:"National or state power?",
- stim:`<p><b>Develop an argument that explains whether the national government or the state governments should have more power to make public policy.</b></p>
- <p>Use at least two pieces of specific and relevant evidence.</p>
- <ul><li>One piece of evidence must come from one of the following foundational documents:<ul><li>Federalist No. 10</li><li>Brutus No. 1</li><li>The U.S. Constitution</li></ul></li>
- <li>A second piece of evidence can come from any other foundational document not used as your first piece of evidence, or it may be from your knowledge of course concepts.</li></ul>
- <p>In your response you should do the following:</p>
- <ul><li>Articulate a defensible claim or thesis that responds to the prompt and establishes a line of reasoning.</li>
- <li>Support your claim with at least two pieces of specific and relevant evidence.</li>
- <li>Use reasoning to explain why your evidence supports your claim or thesis.</li>
- <li>Respond to an opposing or alternate perspective using refutation, concession, or rebuttal.</li></ul>`,
- lead:"",
- parts:[{id:"E",ask:"Write your essay."}],
- points:[
-  {id:"T",part:"E",label:"Thesis",crit:"States a defensible claim that the national government OR the state governments should have more power to make public policy, and establishes a line of reasoning (gives a reason). Must not just restate the prompt.",
-   accept:["The national government should have more power to make policy because a large republic protects rights better than states, where one faction can dominate."]},
-  {id:"E1",part:"E",label:"Evidence 1",crit:"Describes at least one piece of specific evidence relevant to national vs. state power (from a listed document or course concepts), even if it isn’t yet used to support the claim.",
-   accept:["Federalist No. 10 argues a large republic controls factions.","The 10th Amendment reserves powers to the states."]},
-  {id:"E2",part:"E",label:"Evidence 2",crit:"Uses one piece of specific and relevant evidence from Federalist No. 10, Brutus No. 1, or the U.S. Constitution to support the thesis (connected to the claim, not just mentioned).",
-   accept:["Federalist No. 10 says that in a large republic, many factions compete, so no single group can take over and oppress others, which supports giving the national government more power."]},
-  {id:"E3",part:"E",label:"Evidence 3",crit:"Uses a SECOND piece of specific and relevant evidence (a different foundational document or a course concept such as the supremacy clause, the 10th Amendment, McCulloch v. Maryland, U.S. v. Lopez, the commerce clause, the 14th Amendment, grants, mandates, devolution, or the Articles of Confederation) to support the thesis.",
-   accept:["Under the Articles of Confederation, the weak national government couldn’t stop Shays’ Rebellion, showing the dangers of leaving too much power with the states."]},
-  {id:"R",part:"E",label:"Reasoning",crit:"Explains WHY or HOW at least one piece of evidence supports the thesis (the logical link, not just listing evidence).",
-   accept:["Because the national government represents a much larger and more diverse population, no single group can control it, so it is better able to protect everyone’s rights."]},
-  {id:"P",part:"E",label:"Alternative perspective",crit:"Responds to an opposing or alternate perspective using refutation, concession, or rebuttal that is consistent with the thesis (must describe the opposing view and respond to it).",
-   accept:["Brutus argued a large republic would be too distant from the people, but the House is elected every two years and federalism still leaves states many reserved powers."]}],
- sample:`<p>The national government should have more power to make public policy than the states because a large republic is better at protecting individual rights and solving problems that cross state lines.</p>
- <p>In Federalist No. 10, Madison argued that factions are unavoidable, but a large republic controls their effects. With so many different groups across the country, it is hard for any single faction to form a majority and oppress others. In a single state, one powerful group can dominate more easily. Because national policy must win support from a broad, diverse coalition, it is less likely to trample the rights of a minority.</p>
- <p>History supports this. Under the Articles of Confederation, the states held most power, and the national government couldn’t tax, regulate trade, or put down Shays’ Rebellion. The Constitution fixed this, and the supremacy clause in Article VI makes federal law supreme when it conflicts with state law. The 14th Amendment later let the national government protect individual rights against states that denied them, showing that national power is often needed to guarantee equal treatment.</p>
- <p>Anti-Federalists like Brutus argued that a large republic would be too distant from the people and would swallow up the states. It’s true that states know local needs and can test new ideas. However, the House is elected every two years, keeping national lawmakers accountable, and the 10th Amendment still leaves states reserved powers like schools and elections. Issues such as civil rights, pollution, and interstate commerce cross state lines, so only the national government can address them effectively.</p>`},
-
-{id:"arg",type:"Argument essay",mins:40,essay:true,title:"Who really controls the bureaucracy?",
- stim:`<p><b>Develop an argument that explains whether Congress or the President has more effective control over the federal bureaucracy.</b></p>
- <p>Use at least two pieces of specific and relevant evidence.</p>
- <ul><li>One piece of evidence must come from one of the following foundational documents:<ul><li>Federalist No. 51</li><li>Federalist No. 70</li><li>The U.S. Constitution</li></ul></li>
- <li>A second piece of evidence can come from any other foundational document not used as your first piece of evidence, or it may be from your knowledge of course concepts.</li></ul>
- <p>In your response you should do the following:</p>
- <ul><li>Articulate a defensible claim or thesis that responds to the prompt and establishes a line of reasoning.</li>
- <li>Support your claim with at least two pieces of specific and relevant evidence.</li>
- <li>Use reasoning to explain why your evidence supports your claim or thesis.</li>
- <li>Respond to an opposing or alternate perspective using refutation, concession, or rebuttal.</li></ul>`,
- lead:"",
- parts:[{id:"E",ask:"Write your essay."}],
- points:[
-  {id:"T",part:"E",label:"Thesis",crit:"States a defensible claim that Congress OR the President has more effective control over the bureaucracy and establishes a line of reasoning (gives a reason). Must be stated in one place, not just restate the prompt.",
-   accept:["Congress has more effective control over the bureaucracy because it controls agency funding and creates the laws agencies must carry out."]},
-  {id:"E1",part:"E",label:"Evidence 1",crit:"Describes at least one piece of specific evidence relevant to the topic of controlling the bureaucracy (from a listed document or course concepts), even if it isn’t yet used to support the claim.",
-   accept:["Article I gives Congress the power of the purse.","Federalist 70 argues for energy in a single executive."]},
-  {id:"E2",part:"E",label:"Evidence 2",crit:"Uses one piece of specific and relevant evidence from Federalist No. 51, Federalist No. 70, or the U.S. Constitution to support the thesis (not just mentioned; connected to the claim).",
-   accept:["Article I, Section 9 says no money can be drawn from the Treasury except by appropriations made by law, so every agency depends on Congress to fund its work."]},
-  {id:"E3",part:"E",label:"Evidence 3",crit:"Uses a SECOND piece of specific and relevant evidence (a different foundational document or a course concept such as oversight hearings, appropriations, authorization, Senate confirmation, executive orders, appointments, OMB, the Pendleton Act/civil service, or bureaucratic inertia) to support the thesis.",
-   accept:["Congress holds oversight hearings where agency heads must testify and explain their decisions, which pressures agencies to follow congressional intent."]},
-  {id:"R",part:"E",label:"Reasoning",crit:"Explains WHY or HOW at least one piece of evidence supports the thesis (the logical link, not just listing evidence).",
-   accept:["Because agencies can’t operate without money, Congress’s control over appropriations gives it lasting leverage that outlasts any single President."]},
-  {id:"P",part:"E",label:"Alternative perspective",crit:"Responds to an opposing or alternate perspective using refutation, concession, or rebuttal that is consistent with the thesis (must describe the opposing view and respond to it, not just mention it).",
-   accept:["Some argue the President has more control because Article II makes the President chief executive who appoints agency heads, but those appointees need Senate confirmation and career employees protected by the merit system often outlast them."]}],
- sample:`<p>Congress has more effective control over the federal bureaucracy than the President because it creates and funds every agency and can monitor how agencies use the power it delegates to them.</p>
- <p>The clearest source of Congress’s control is the power of the purse in Article I of the Constitution. Article I, Section 9 says that “no Money shall be drawn from the Treasury, but in Consequence of Appropriations made by Law.” Every agency, from the EPA to the Department of Homeland Security, needs money to function, so Congress can expand a program it likes, cut one it dislikes, or attach riders that forbid spending on a specific rule. Because agencies can’t act without funding, this gives Congress leverage over what the bureaucracy actually does each year.</p>
- <p>Congress also uses congressional oversight to keep agencies in line. Committees hold hearings where agency heads must testify, and the GAO investigates how money is spent. Since committees also control authorization and appropriations, agency leaders have a strong reason to follow congressional intent. This matches Federalist No. 51’s idea that “ambition must be made to counteract ambition”: Congress checks the executive branch so that no single branch controls how laws are carried out.</p>
- <p>Some argue that the President has more control because Article II makes the President the chief executive, who must “take Care that the Laws be faithfully executed,” and Federalist No. 70 praises the “energy” of a single executive. It is true that the President appoints agency heads and can issue executive orders. However, top appointees need Senate confirmation, executive orders can’t override laws Congress passes, and most federal workers are career civil servants protected by the merit system since the Pendleton Act. Because of this and bureaucratic inertia, career staff often outlast a President’s agenda. A President’s influence lasts four or eight years, but Congress’s control over funding and the laws agencies carry out is permanent, so Congress has more effective control.</p>`}
+   sample:"Congress could use the power of the purse. In appropriations bills, it can cut an agency’s budget or forbid spending on a specific activity, so the agency has to change what it does whether or not it agrees."}]}
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1265,6 +1303,7 @@ const drafts=store.get("mid-frq-drafts",{});
 const best=store.get("mid-frq-best",{});
 const FQ={id:null,view:"list",res:null,busy:false,last:0};
 const frqById=id=>FRQS.find(f=>f.id===id);
+const fmtOf=f=>!f.stim?"No passage":/qa-chart/.test(f.stim)?"Chart":"Passage";
 const words=s=>(String(s).trim().match(/\S+/g)||[]).length;
 function saveFrqMissed(){store.set("mid-frqmissed",[...frqMissed]);saveMissed()}
 function ansOf(f){return Object.assign({},drafts[f.id]||{})}
@@ -1292,7 +1331,9 @@ function gradePrompt(f,ans){
   const rub=f.points.map(p=>`[${p.id}] ${p.label} (1 point): ${p.crit}${p.accept&&p.accept.length?"\n  Example of an answer that earns it: "+p.accept.join(" | "):""}`).join("\n");
   const plain=s=>s.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
   const resp=f.essay?`<student_answer>\n${ans.E||""}\n</student_answer>`:f.parts.map(p=>`Part ${p.id}: ${p.ask}\n<student_answer part="${p.id}">\n${ans[p.id]||""}\n</student_answer>`).join("\n\n");
-  return `FRQ type: ${f.type}\n\nStimulus/prompt:\n${plain(f.stim)}\n${f.lead?plain(f.lead)+"\n":""}\nRubric (one point each${f.essay?"; evidence points E1, E2 and E3 are cumulative":""}):\n${rub}\n\n${f.essay?"Essay:":"Student responses (score each part only from that part's answer):"}\n${resp}`;
+  const aria=(f.stim.match(/aria-label="([^"]*)"/)||[])[1];
+  const stimTxt=!f.stim?"(none; answer from course knowledge)":aria?plain(f.stim.replace(/<div class="qa-chart"[\s\S]*?<\/div>\s*<div class="qa-key"[\s\S]*?<\/div>/,""))+"\nChart data: "+aria:plain(f.stim);
+  return `FRQ type: ${f.type}\n\nStimulus/prompt:\n${stimTxt}\n${f.lead?plain(f.lead)+"\n":""}\nRubric (one point each${f.essay?"; evidence points E1, E2 and E3 are cumulative":""}):\n${rub}\n\n${f.essay?"Essay:":"Student responses (score each part only from that part's answer):"}\n${resp}`;
 }
 async function gradeAI(f,ans){
   const m=await getModel();
@@ -1316,7 +1357,7 @@ function renderFrq(){
     P.innerHTML=`<p class="eyebrow">Free response · ${FRQS.length} questions</p><h2 class="h2">Practice FRQs</h2>
     <p class="muted">Write your answer like it’s the real exam, then ${aiReady()?"get it graded point by point, or check it yourself against the rubric":"check it yourself against the official-style rubric"}.</p>
     <ul class="frq-list">${FRQS.map((f,i)=>{const tot=f.points.length,b=best[f.id],d=drafts[f.id]&&Object.values(drafts[f.id]).some(v=>v&&v.trim());
-      return `<li style="--i:${i}"><button class="frq-pick" data-id="${f.id}"><span class="tag">${esc(f.type)} · ${tot} pts · ~${f.mins} min</span><span class="t">${esc(f.title)}</span>
+      return `<li style="--i:${i}"><button class="frq-pick" data-id="${f.id}"><span class="tag">${esc(fmtOf(f))} · ${tot} pts · ~${f.mins} min</span><span class="t">${esc(f.title)}</span>
       <span class="meta">${b!=null?`<b class="${b===tot?"full":""}">Best ${b}/${tot}</b>`:d?"<span>Draft saved</span>":"<span>Not started</span>"}</span></button></li>`}).join("")}</ul>`;
     P.querySelectorAll(".frq-pick").forEach(b=>b.addEventListener("click",()=>openFrq(b.dataset.id)));
     return;}
@@ -1326,7 +1367,7 @@ function renderFrq(){
   const ans=ansOf(f),tot=f.points.length;
   P.innerHTML=`<button class="btn quiet back" id="f-back">← All FRQs</button>
     <p class="eyebrow">${esc(f.type)} · ${tot} points · about ${f.mins} minutes</p><h2 class="h2">${esc(f.title)}</h2>
-    <div class="stim">${f.stim}</div>${f.lead?`<p class="lead">${esc(f.lead)}</p>`:""}
+    ${f.stim?`<div class="stim">${f.stim}</div>`:""}${f.lead?`<p class="lead">${esc(f.lead)}</p>`:""}
     ${f.parts.map(p=>`<div class="fpart"><label for="fa-${p.id}">${f.essay?"":`<b>${p.id}.</b> `}${esc(p.ask)}</label>
       <textarea id="fa-${p.id}" data-p="${p.id}" rows="${f.essay?16:5}" maxlength="${f.essay?9000:2500}" placeholder="${f.essay?"Thesis first, then your evidence, reasoning, and a response to the other side…":"Type your answer for part "+p.id+"…"}">${esc(ans[p.id]||"")}</textarea>
       <span class="wc" id="wc-${p.id}">${words(ans[p.id]||"")} words</span></div>`).join("")}
