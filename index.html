@@ -11,17 +11,17 @@
 <title>AP Gov Midterm: Units 1–2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Layout: one 760px column. Header with a roll-call tally, segmented mode tabs, one working panel per mode. */
 :root{
   --paper:#EDF0F5; --surface:#FFFFFF; --ink:#16223A; --muted:#566178; --line:#D2D8E2;
   --accent:#24408E; --accent-ink:#FFFFFF; --accent-soft:#E4E9F6; --brass:#946912;
   --yea:#1B7046; --yea-bg:#E1F1E7; --nay:#AD3128; --nay-bg:#F8E2DF;
-  --display:"Libre Caslon Display","Libre Caslon Text",Georgia,"Times New Roman",serif;
-  --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --display:"Libre Caslon Display",Georgia,"Times New Roman",serif;
+  --serif:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mono:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -35,20 +35,20 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:28px 64px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;padding-bottom:18px;border-bottom:3px double var(--line)}
-.eyebrow{font:600 11.5px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--brass);margin:0}
+.eyebrow{font:600 12.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--brass);margin:0}
 h1{font:400 clamp(42px,9vw,62px)/.95 var(--display);margin:10px 0 8px;letter-spacing:-.01em;text-wrap:balance}
 .sub{margin:0;color:var(--muted);font-size:14px}
 .tally{display:flex;gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
 .tally div{padding:8px 14px;display:flex;flex-direction:column;align-items:center;min-width:72px}
 .tally div+div{border-left:1px solid var(--line)}
 .tally b{font:600 22px/1.1 var(--mono);font-variant-numeric:tabular-nums}
-.tally span{font:600 10.5px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.tally span{font:600 11.5px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .tally .y b{color:var(--yea)} .tally .n b{color:var(--nay)}
 
 .tabs{position:relative;display:flex;gap:4px;margin:22px 0 18px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow-x:auto;scrollbar-width:none}
@@ -56,7 +56,7 @@ h1{font:400 clamp(42px,9vw,62px)/.95 var(--display);margin:10px 0 8px;letter-spa
 .tab{position:relative;z-index:1;transition:color .25s,background .2s}
 .tab[aria-selected="true"]{color:var(--accent-ink)}
 .tab:not([aria-selected="true"]):hover{color:var(--ink);background:var(--accent-soft)}
-.badge{font:600 11px/1 var(--mono);background:var(--nay);color:#fff;border-radius:999px;padding:3px 6px}
+.badge{font:600 12px/1 var(--mono);background:var(--nay);color:#fff;border-radius:999px;padding:3px 6px}
 
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4.5vw,30px)}
 .h2{font:400 30px/1.15 var(--display);margin:6px 0 8px;text-wrap:balance}
@@ -64,7 +64,7 @@ h1{font:400 clamp(42px,9vw,62px)/.95 var(--display);margin:10px 0 8px;letter-spa
 p{margin:0}
 
 .field{display:grid;gap:8px;margin-top:20px}
-.flabel{font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.flabel{font:600 12.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{border:1.5px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;font-weight:600;font-size:14.5px;cursor:pointer}
 .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -84,14 +84,14 @@ select{font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--lin
 .bar{height:4px;background:var(--accent-soft);border-radius:4px;margin:12px 0 20px;overflow:hidden}
 .bar i{position:relative;display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .55s cubic-bezier(.3,1.3,.5,1);overflow:hidden}
 .ask{font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
-.prompt{font:400 clamp(19px,3.6vw,23px)/1.4 var(--serif);margin:0 0 20px;text-wrap:pretty}
+.prompt{font:500 clamp(18px,3.4vw,21px)/1.45 var(--serif);margin:0 0 20px;text-wrap:pretty}
 .prompt.term{font:400 clamp(30px,6vw,40px)/1.1 var(--display)}
 
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;font-size:15.5px;line-height:1.45;transition:border-color .15s,background .15s}
 .opt.long{font-size:14.5px}
 .opt:hover:not(:disabled){border-color:var(--accent)}
-.opt .k,.ch .k{flex:none;font:600 12px/1 var(--mono);width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--muted);margin-top:1px}
+.opt .k,.ch .k{flex:none;font:600 13px/1 var(--mono);width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--muted);margin-top:1px}
 .opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .opt[aria-checked="true"] .k{border-color:var(--accent);color:var(--accent)}
 .opt.right{border-color:var(--yea);background:var(--yea-bg)}
@@ -103,7 +103,7 @@ select{font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--lin
 
 .fb{margin-top:16px;padding:14px 16px;border-radius:var(--r);display:grid;gap:6px;font-size:15px}
 .fb.ok{background:var(--yea-bg)} .fb.no{background:var(--nay-bg)}
-.stamp{justify-self:start;font:600 11.5px/1 var(--mono);letter-spacing:.12em;border:1.5px solid currentColor;padding:4px 7px;border-radius:4px;transform:rotate(-2deg)}
+.stamp{justify-self:start;font:600 12.5px/1 var(--mono);letter-spacing:.05em;border:1.5px solid currentColor;padding:4px 7px;border-radius:4px;transform:rotate(-2deg)}
 .fb.ok .stamp{color:var(--yea)} .fb.no .stamp{color:var(--nay)}
 
 .score{font:400 clamp(56px,14vw,84px)/1 var(--display);margin:8px 0 4px;font-variant-numeric:tabular-nums}
@@ -118,7 +118,7 @@ select{font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--lin
 .tbar{height:8px;background:var(--accent-soft);border-radius:4px;overflow:hidden}
 .tbar i{display:block;height:100%;border-radius:4px}
 .tbar .hi{background:var(--yea)} .tbar .mid{background:var(--brass)} .tbar .lo{background:var(--nay)}
-.tag{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.tag{font:600 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--brass)}
 
 /* Flashcards */
 .fc-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
@@ -133,11 +133,11 @@ select{font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--lin
 .face .num{font:600 12px var(--mono);color:var(--brass)}
 .face .body{flex:1;display:grid;place-items:center;text-align:center}
 .face .t{font:400 clamp(30px,6.5vw,44px)/1.1 var(--display);text-wrap:balance}
-.face .d{font:400 clamp(17px,3.4vw,20px)/1.5 var(--serif);text-wrap:pretty;max-width:52ch}
+.face .d{font:400 clamp(16.5px,3.2vw,19px)/1.55 var(--serif);text-wrap:pretty;max-width:52ch}
 .face .ans{display:grid;gap:10px;justify-items:center}
 .face .why{font-size:14px;line-height:1.5;color:var(--muted);max-width:52ch}
 .face .hint{font-size:12.5px;color:var(--muted);text-align:center}
-.known-pill{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yea);border:1px solid var(--yea);padding:3px 6px;border-radius:999px}
+.known-pill{font:600 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--yea);border:1px solid var(--yea);padding:3px 6px;border-radius:999px}
 .fc-nav{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px;margin-top:16px}
 .fc-nav .arrow{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;width:46px;cursor:pointer;font-size:18px}
 .fc-learn{border:1.5px solid var(--nay);color:var(--nay);background:transparent;border-radius:8px;padding:11px 8px;font-weight:700;cursor:pointer}
@@ -230,7 +230,7 @@ header .sub{animation:rise .55s calc(var(--boot) + .14s) var(--out) both}
 .opt.wrong .k,.ch.wrong .k{background:var(--nay);border-color:var(--nay);color:var(--surface)}
 .fb{animation:rise .28s var(--out) both}
 .stamp{animation:slam .42s var(--spring) both}
-.streak{justify-self:start;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--surface);background:var(--brass);padding:5px 8px;border-radius:999px;animation:streak .5s var(--spring) both}
+.streak{justify-self:start;font:600 12.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--surface);background:var(--brass);padding:5px 8px;border-radius:999px;animation:streak .5s var(--spring) both}
 .bar i::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 2.6s ease-in-out infinite}
 .card.slide{animation:cardin .34s var(--out) both}
 #fc-area{position:relative}
@@ -309,6 +309,26 @@ footer{animation:rise .6s calc(var(--boot) + .4s) var(--out) both}
 .byline:hover b{background-size:100% 2px}
 .byline svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px;transition:transform .4s var(--spring)}
 .byline:hover svg{transform:rotate(-10deg) scale(1.15)}
+
+.fprog{margin-top:16px;padding:14px 16px;border:1.5px solid var(--accent-soft);border-radius:var(--r);background:var(--surface);display:grid;gap:10px}
+.fprog.rise{animation:rise .3s var(--out) both}
+.fp-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.fp-msg{font-weight:700;font-size:14.5px;color:var(--accent)}
+.fp-msg.swap{animation:rise .3s var(--out)}
+.fp-t{font:600 13px/1 var(--mono);color:var(--muted)}
+.fp-bar{position:relative;height:10px;border-radius:999px;background:var(--accent-soft);overflow:hidden}
+.fp-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--brass));transition:width .35s linear;overflow:hidden}
+.fp-bar i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px);background-size:22.6px 100%;animation:fpstripe .6s linear infinite}
+@keyframes fpstripe{to{background-position:22.6px 0}}
+.fprog.done .fp-bar i{background:var(--yea);transition:width .3s var(--out),background .2s}
+.fprog.done .fp-msg{color:var(--yea)}
+.fprog.bad .fp-bar i{background:var(--nay)}
+.fprog.bad .fp-msg{color:var(--nay)}
+.fp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fp-steps li{font:600 11.5px/1.2 var(--sans);color:var(--muted);padding-top:7px;border-top:3px solid var(--line);transition:color .25s,border-color .25s}
+.fp-steps li.on{color:var(--ink);border-color:var(--accent)}
+.fp-steps li.now{animation:fpnow 1.1s ease-in-out infinite}
+@keyframes fpnow{50%{border-color:var(--brass)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* ---------- FRQ ---------- */
@@ -318,7 +338,7 @@ footer{animation:rise .6s calc(var(--boot) + .4s) var(--out) both}
 .frq-pick:hover{border-color:var(--accent);box-shadow:0 4px 14px -8px var(--accent)}
 .frq-pick:active{transform:scale(.985)}
 .frq-pick .t{font:400 21px/1.2 var(--display)}
-.frq-pick .meta{font:600 12px/1 var(--mono);color:var(--muted)}
+.frq-pick .meta{font:600 13px/1 var(--mono);color:var(--muted)}
 .frq-pick .meta b{color:var(--brass)} .frq-pick .meta b.full{color:var(--yea)}
 .back{padding:6px 12px;font-size:13.5px;margin-bottom:16px}
 .stim{margin-top:14px;padding:16px 18px;border-left:3px solid var(--brass);background:var(--paper);border-radius:0 var(--r) var(--r) 0;font:15.5px/1.6 var(--serif);display:grid;gap:10px}
@@ -329,15 +349,15 @@ footer{animation:rise .6s calc(var(--boot) + .4s) var(--out) both}
 .fpart textarea{width:100%;resize:vertical;font:15.5px/1.55 var(--sans);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;transition:border-color .15s,box-shadow .15s}
 .fpart textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .fpart textarea[readonly]{opacity:.65}
-.wc{justify-self:end;font:600 11.5px/1 var(--mono);color:var(--muted)}
+.wc{justify-self:end;font:600 12.5px/1 var(--mono);color:var(--muted)}
 .ferr{margin-top:14px;color:var(--nay);font-weight:600;font-size:14.5px}
-.ferr-d{display:block;margin-top:6px;font:500 12px/1.45 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.ferr-d{display:block;margin-top:6px;font:500 13px/1.45 var(--mono);color:var(--muted);overflow-wrap:anywhere}
 .fnote{margin-top:12px}
 .btn.loading{position:relative;overflow:hidden}
 .btn.loading::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sheen 1.2s linear infinite}
 .qa{margin:0;display:grid;gap:12px}
 .qa figcaption{display:grid;gap:2px;font:600 14.5px/1.35 var(--sans)}
-.qa figcaption span{font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.qa figcaption span{font:600 12px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--brass)}
 .qa-chart{display:grid;gap:7px}
 .qa-row{display:grid;grid-template-columns:88px 1fr 40px;align-items:center;gap:10px;font:500 13px/1 var(--mono)}
 .qa-row b{font-weight:600;text-align:right}
@@ -1310,6 +1330,11 @@ function renderFrq(){
     ${f.parts.map(p=>`<div class="fpart"><label for="fa-${p.id}">${f.essay?"":`<b>${p.id}.</b> `}${esc(p.ask)}</label>
       <textarea id="fa-${p.id}" data-p="${p.id}" rows="${f.essay?16:5}" maxlength="${f.essay?9000:2500}" placeholder="${f.essay?"Thesis first, then your evidence, reasoning, and a response to the other side…":"Type your answer for part "+p.id+"…"}">${esc(ans[p.id]||"")}</textarea>
       <span class="wc" id="wc-${p.id}">${words(ans[p.id]||"")} words</span></div>`).join("")}
+    <div class="fprog" id="f-prog" hidden role="status" aria-live="polite">
+      <div class="fp-top"><span class="fp-msg" id="fp-msg">Sending your answer…</span><span class="fp-t" id="fp-t">0s</span></div>
+      <div class="fp-bar"><i id="fp-fill"></i></div>
+      <ol class="fp-steps" id="fp-steps"><li>Send</li><li>Read</li><li>Score points</li><li>Feedback</li></ol>
+    </div>
     <p class="ferr" id="f-err" role="alert" hidden></p>
     <div class="actions"><button class="btn quiet" id="f-self">Check with rubric</button>
       <div class="right">${aiReady()?`<button class="btn" id="f-ai">Grade with AI</button>`:""}</div></div>
@@ -1327,14 +1352,36 @@ function renderFrq(){
     const wait=Math.ceil((FQ.last+12000-Date.now())/1000);if(wait>0)return err(`Give it ${wait} more second${wait>1?"s":""} before grading again.`);
     err("");FQ.busy=true;FQ.last=Date.now();g.disabled=true;g.classList.add("loading");g.textContent="Grading…";
     P.querySelectorAll("textarea").forEach(t=>t.readOnly=true);
-    try{const r=await gradeAI(f,ans0());FQ.res=r;FQ.view="result";renderFrq();scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
-    catch(e){console.warn("FRQ grading failed:",e);
+    const prog=gradeProgress(f,ans0());
+    try{const r=await gradeAI(f,ans0());await prog.finish();FQ.res=r;FQ.view="result";renderFrq();scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
+    catch(e){prog.fail();console.warn("FRQ grading failed:",e);
       P.querySelectorAll("textarea").forEach(t=>t.readOnly=false);g.disabled=false;g.classList.remove("loading");g.textContent="Grade with AI";
       err(aiErr(e)+" You can still check it with the rubric.");
       const d=String((e&&(e.code?e.code+": ":"")+(e.message||""))||e).replace(/AIzaSy[\w-]+/g,"…").slice(0,400);
       const x=document.createElement("small");x.className="ferr-d";x.textContent="Details: "+d;$("#f-err").appendChild(x)}
     finally{FQ.busy=false}
   });
+}
+function gradeProgress(f,ans){
+  const box=$("#f-prog"),fill=$("#fp-fill"),msg=$("#fp-msg"),tm=$("#fp-t"),steps=[...$("#fp-steps").children];
+  const w=Object.values(ans).reduce((n,s)=>n+words(s||""),0);
+  const est=Math.min(40,7+w*0.035+f.points.length*0.8)*1000,t0=performance.now();
+  box.hidden=false;box.classList.remove("done","bad");replay(box,"rise");
+  box.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"nearest"});
+  const stage=x=>x<.12?0:x<.38?1:x<.78?2:3;
+  const labels=["Sending your answer…","Reading your answer…",`Checking ${f.points.length} rubric points…`,"Writing your feedback…"];
+  let last=-1;
+  const tick=()=>{const t=performance.now()-t0,x=t/est;
+    const pct=Math.min(95,100*(1-Math.exp(-2.3*x)));fill.style.width=pct.toFixed(1)+"%";
+    tm.textContent=Math.floor(t/1000)+"s";
+    const s=stage(x);if(s!==last){last=s;steps.forEach((li,i)=>{li.classList.toggle("on",i<=s);li.classList.toggle("now",i===s)});replay(msg,"swap")}
+    msg.textContent=x>1.7?"Taking a little longer than usual… still working":labels[s];};
+  tick();const iv=setInterval(tick,120);
+  return{
+    finish:()=>new Promise(res=>{clearInterval(iv);fill.style.width="100%";box.classList.add("done");
+      steps.forEach(li=>{li.classList.add("on");li.classList.remove("now")});msg.textContent="Done!";replay(msg,"swap");setTimeout(res,REDUCE?0:380)}),
+    fail:()=>{clearInterval(iv);box.classList.add("bad");setTimeout(()=>{box.hidden=true},REDUCE?0:900)}
+  };
 }
 function openFrq(id){FQ.id=id;FQ.view="write";FQ.res=null;renderFrq();scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
 function finishFrq(f,res){
