@@ -451,7 +451,7 @@ footer{animation:rise .6s calc(var(--boot) + .4s) var(--out) both}
     <section class="panel" id="p-missed" role="tabpanel" aria-labelledby="tab-missed" hidden><div id="missed-body"></div></section>
   </main>
 
-  <footer>Covers the vocab lists and topics from Tests 1–6 (Topics 1.1–2.15). Progress is saved on your own device only; FRQ answers leave it only when you choose AI grading.<p class="byline"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><path d="M32 9 L54 21 H10 Z" fill="var(--surface)"/><rect x="10" y="22.5" width="44" height="4" fill="var(--surface)"/><g fill="var(--surface)"><rect x="14" y="29" width="5" height="17"/><rect x="24.33" y="29" width="5" height="17"/><rect x="34.67" y="29" width="5" height="17"/><rect x="45" y="29" width="5" height="17"/></g><rect x="10" y="47.5" width="44" height="4" fill="var(--surface)"/><rect x="7" y="53" width="50" height="3.5" fill="var(--brass)"/></svg>Made by <b>Shrey</b></p></footer>
+  <footer>Covers the vocab lists and topics from Tests 1–6 (Topics 1.1–2.15). Progress is saved on your own device only; FRQ answers leave it only when you press Grade.<p class="byline"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><path d="M32 9 L54 21 H10 Z" fill="var(--surface)"/><rect x="10" y="22.5" width="44" height="4" fill="var(--surface)"/><g fill="var(--surface)"><rect x="14" y="29" width="5" height="17"/><rect x="24.33" y="29" width="5" height="17"/><rect x="34.67" y="29" width="5" height="17"/><rect x="45" y="29" width="5" height="17"/></g><rect x="10" y="47.5" width="44" height="4" fill="var(--surface)"/><rect x="7" y="53" width="50" height="3.5" fill="var(--brass)"/></svg>Made by <b>Shrey</b></p></footer>
 </div>
 
 <script src="config.js"></script>
@@ -1305,16 +1305,16 @@ async function gradeAI(f,ans){
 }
 function aiErr(e){const s=e&&(e.code||e.message)?`${e.code||""} ${e.message||""}`:String(e);
   if(/timeout/i.test(s))return "The grader took too long to answer.";
-  if(/403|permission|app.?check|api.?not.?enabled|billing/i.test(s))return "AI grading isn’t fully set up yet.";
-  if(/429|quota|resource.?exhausted|rate/i.test(s))return "The AI grader is busy right now (too many requests).";
-  if(/fetch|network|import|load/i.test(s))return "Couldn’t reach the AI grader. Check your connection.";
-  return "The AI grader ran into a problem.";}
+  if(/403|permission|app.?check|api.?not.?enabled|billing/i.test(s))return "Grading isn’t fully set up yet.";
+  if(/429|quota|resource.?exhausted|rate/i.test(s))return "The grader is busy right now (too many requests).";
+  if(/fetch|network|import|load/i.test(s))return "Couldn’t reach the grader. Check your connection.";
+  return "The grader ran into a problem.";}
 
 function renderFrq(){
   const P=$("#frq-body");
   if(FQ.view==="list"||!frqById(FQ.id)){FQ.view="list";
     P.innerHTML=`<p class="eyebrow">Free response · ${FRQS.length} questions</p><h2 class="h2">Practice FRQs</h2>
-    <p class="muted">Write your answer like it’s the real exam, then ${aiReady()?"get it graded point by point by AI, or check it yourself against the rubric":"check it yourself against the official-style rubric"}.</p>
+    <p class="muted">Write your answer like it’s the real exam, then ${aiReady()?"get it graded point by point, or check it yourself against the rubric":"check it yourself against the official-style rubric"}.</p>
     <ul class="frq-list">${FRQS.map((f,i)=>{const tot=f.points.length,b=best[f.id],d=drafts[f.id]&&Object.values(drafts[f.id]).some(v=>v&&v.trim());
       return `<li style="--i:${i}"><button class="frq-pick" data-id="${f.id}"><span class="tag">${esc(f.type)} · ${tot} pts · ~${f.mins} min</span><span class="t">${esc(f.title)}</span>
       <span class="meta">${b!=null?`<b class="${b===tot?"full":""}">Best ${b}/${tot}</b>`:d?"<span>Draft saved</span>":"<span>Not started</span>"}</span></button></li>`}).join("")}</ul>`;
@@ -1337,8 +1337,8 @@ function renderFrq(){
     </div>
     <p class="ferr" id="f-err" role="alert" hidden></p>
     <div class="actions"><button class="btn quiet" id="f-self">Check with rubric</button>
-      <div class="right">${aiReady()?`<button class="btn" id="f-ai">Grade with AI</button>`:""}</div></div>
-    ${aiReady()?`<p class="small muted fnote">AI grading sends your answer to Google’s Gemini. It’s a good estimate, not an official score.</p>`:""}`;
+      <div class="right">${aiReady()?`<button class="btn" id="f-ai">Grade</button>`:""}</div></div>
+    `;
   growBars(P);
   $("#f-back").addEventListener("click",()=>{FQ.view="list";renderFrq()});
   P.querySelectorAll("textarea").forEach(t=>t.addEventListener("input",()=>{setDraft(f,t.dataset.p,t.value);$("#wc-"+t.dataset.p).textContent=words(t.value)+" words"}));
@@ -1355,9 +1355,9 @@ function renderFrq(){
     const prog=gradeProgress(f,ans0());
     try{const r=await gradeAI(f,ans0());await prog.finish();FQ.res=r;FQ.view="result";renderFrq();scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
     catch(e){prog.fail();console.warn("FRQ grading failed:",e);
-      P.querySelectorAll("textarea").forEach(t=>t.readOnly=false);g.disabled=false;g.classList.remove("loading");g.textContent="Grade with AI";
+      P.querySelectorAll("textarea").forEach(t=>t.readOnly=false);g.disabled=false;g.classList.remove("loading");g.textContent="Grade";
       err(aiErr(e)+" You can still check it with the rubric.");
-      const d=String((e&&(e.code?e.code+": ":"")+(e.message||""))||e).replace(/AIzaSy[\w-]+/g,"…").slice(0,400);
+      const d=String((e&&(e.code?e.code+": ":"")+(e.message||""))||e).replace(/AIzaSy[\w-]+/g,"…").replace(/\[?AI\/([\w-]+)\]?/g,"$1").replace(/(Firebase |Vertex |Google )?AI( Logic)?|Gemini|Google/g,"grader").slice(0,400);
       const x=document.createElement("small");x.className="ferr-d";x.textContent="Details: "+d;$("#f-err").appendChild(x)}
     finally{FQ.busy=false}
   });
@@ -1413,7 +1413,7 @@ function renderFrqResult(f){
   if(!r.saved){r.got=finishFrq(f,r);r.saved=true}
   const got=r.got,pct=Math.round(got/tot*100);
   const byId=Object.fromEntries(r.points.map(p=>[p.id,p]));
-  P.innerHTML=`<p class="eyebrow">${r.mode==="ai"?"AI grade":"Your score"} · ${esc(f.title)}</p>
+  P.innerHTML=`<p class="eyebrow">${r.mode==="ai"?"Your grade":"Your score"} · ${esc(f.title)}</p>
     <div class="score"><b id="f-n">0</b><span>/ ${tot}</span></div>
     ${r.summary?`<p class="fsum">${esc(r.summary)}</p>`:""}
     <ul class="pts">${f.points.map((p,i)=>{const g=byId[p.id]||{};return `<li class="${g.earned?"ok":"no"}" style="--i:${i}">
@@ -1422,7 +1422,7 @@ function renderFrqResult(f){
       ${g.quote?`<blockquote>“${esc(g.quote)}”</blockquote>`:""}${g.feedback?`<p class="fbk">${esc(g.feedback)}</p>`:""}</div></li>`}).join("")}</ul>
     <details class="samp"><summary>${f.essay?"Show a full-credit sample essay":"Show full-credit answers"}</summary>
       ${f.essay?f.sample:f.parts.map(p=>{const s=f.points.find(x=>x.part===p.id);return `<p><b>${p.id}.</b> ${esc(s.sample)}</p>`}).join("")}</details>
-    ${r.mode==="ai"?`<p class="small muted fnote">AI grades are estimates. If one looks off, compare with the rubric or ask your teacher.</p>`:""}
+    ${r.mode==="ai"?`<p class="small muted fnote">Grades are estimates. If one looks off, compare with the rubric or ask your teacher.</p>`:""}
     <div class="actions"><button class="btn quiet" id="r-list">All FRQs</button><div class="right">
       ${r.mode==="ai"?`<button class="btn ghost" id="r-self">Check with rubric</button>`:""}<button class="btn" id="r-rev">Revise my answer</button></div></div>`;
   countUp($("#f-n"),got);celebrate(pct);
