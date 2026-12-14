@@ -329,6 +329,15 @@ footer{animation:rise .6s calc(var(--boot) + .4s) var(--out) both}
 .fp-steps li.on{color:var(--ink);border-color:var(--accent)}
 .fp-steps li.now{animation:fpnow 1.1s ease-in-out infinite}
 @keyframes fpnow{50%{border-color:var(--brass)}}
+
+.off{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.off-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.off-list li{display:grid;gap:6px;padding:13px 16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);animation:rise .32s var(--out) both;animation-delay:calc(var(--i)*40ms);transition:border-color .15s,transform .15s var(--out)}
+@media (hover:hover){.off-list li:hover{border-color:var(--accent);transform:translateY(-1px)}}
+.off-list .t{font-weight:600;font-size:15px;line-height:1.4}
+.off-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.off-links a{color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;padding:4px 0;border-bottom:1.5px solid transparent;transition:border-color .15s}
+.off-links a:hover{border-color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* ---------- FRQ ---------- */
@@ -1303,6 +1312,19 @@ const drafts=store.get("mid-frq-drafts",{});
 const best=store.get("mid-frq-best",{});
 const FQ={id:null,view:"list",res:null,busy:false,last:0};
 const frqById=id=>FRQS.find(f=>f.id===id);
+const OFFICIAL=[
+ ["2026","","2","Chart","State income tax rates across the country and what they show about federalism","ap26-frq-us-gov-pol","ap26-sg-us-gov-pol"],
+ ["2026","","3","Passage","McCulloch v. Maryland compared with a case you haven’t studied","ap26-frq-us-gov-pol","ap26-sg-us-gov-pol"],
+ ["2025","Set 1","1","Passage","A Senate filibuster blocks an election bill that passed the House","ap25-frq-us-gov-pol-set-1","ap25-sg-us-gov-pol-set-1"],
+ ["2025","Set 1","3","Passage","Wickard v. Filburn compared with U.S. v. Lopez (commerce clause)","ap25-frq-us-gov-pol-set-1","ap25-sg-us-gov-pol-set-1"],
+ ["2025","Set 2","1","Passage","An agency expands permits without a new law, and how Congress could check it","ap25-frq-us-gov-pol-set-2","ap25-sg-us-gov-pol-set-2"],
+ ["2024","Set 1","1","Passage","The EPA’s changing interpretations of environmental laws and bureaucratic discretion","ap24-frq-us-gov-pol-set-1","ap24-sg-us-go-po-set-1"],
+ ["2024","Set 1","2","Chart","Mandatory vs. discretionary federal spending over time","ap24-frq-us-gov-pol-set-1","ap24-sg-us-go-po-set-1"],
+ ["2024","Set 1","3","Passage","Two commerce clause cases with different holdings","ap24-frq-us-gov-pol-set-1","ap24-sg-us-go-po-set-1"],
+ ["2024","Set 2","1","Passage","A House committee’s oversight fight with the Commerce Department over the census","ap24-frq-us-gov-pol-set-2","ap24-sg-us-go-po-set-2"],
+ ["2023","Set 1","1","Passage","Kennedy’s push for a Moon mission and the President’s informal powers","ap23-frq-us-gov-pol-set-1","ap23-sg-us-go-po-set-1"]
+];
+const OFF_URL=f=>`https://apcentral.collegeboard.org/media/pdf/${f}.pdf`;
 const fmtOf=f=>!f.stim?"No passage":/qa-chart/.test(f.stim)?"Chart":"Passage";
 const words=s=>(String(s).trim().match(/\S+/g)||[]).length;
 function saveFrqMissed(){store.set("mid-frqmissed",[...frqMissed]);saveMissed()}
@@ -1358,7 +1380,11 @@ function renderFrq(){
     <p class="muted">Write your answer like it’s the real exam, then ${aiReady()?"get it graded point by point, or check it yourself against the rubric":"check it yourself against the official-style rubric"}.</p>
     <ul class="frq-list">${FRQS.map((f,i)=>{const tot=f.points.length,b=best[f.id],d=drafts[f.id]&&Object.values(drafts[f.id]).some(v=>v&&v.trim());
       return `<li style="--i:${i}"><button class="frq-pick" data-id="${f.id}"><span class="tag">${esc(fmtOf(f))} · ${tot} pts · ~${f.mins} min</span><span class="t">${esc(f.title)}</span>
-      <span class="meta">${b!=null?`<b class="${b===tot?"full":""}">Best ${b}/${tot}</b>`:d?"<span>Draft saved</span>":"<span>Not started</span>"}</span></button></li>`}).join("")}</ul>`;
+      <span class="meta">${b!=null?`<b class="${b===tot?"full":""}">Best ${b}/${tot}</b>`:d?"<span>Draft saved</span>":"<span>Not started</span>"}</span></button></li>`}).join("")}</ul>
+    <section class="off"><p class="eyebrow">Real AP exam questions</p><h3 class="h2">Past AP FRQs on Units 1 &amp; 2</h3>
+    <p class="muted">Official questions from recent AP exams that test these units. Each opens the College Board PDF; the scoring guide shows exactly what earns each point. Write your answer, then score it with the guide.</p>
+    <ul class="off-list">${OFFICIAL.map(([y,s,q,fm,t,fq,sg],i)=>`<li style="--i:${i}"><span class="tag">${y}${s?" "+s:""} · Question ${q} · ${fm}</span><span class="t">${esc(t)}</span>
+      <span class="off-links"><a href="${OFF_URL(fq)}" target="_blank" rel="noopener">Question PDF ↗</a><a href="${OFF_URL(sg)}" target="_blank" rel="noopener">Scoring guide ↗</a></span></li>`).join("")}</ul></section>`;
     P.querySelectorAll(".frq-pick").forEach(b=>b.addEventListener("click",()=>openFrq(b.dataset.id)));
     return;}
   const f=frqById(FQ.id);
