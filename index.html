@@ -317,7 +317,7 @@ footer{animation:rise .6s calc(var(--boot) + .4s) var(--out) both}
 .fp-msg.swap{animation:rise .3s var(--out)}
 .fp-t{font:600 13px/1 var(--mono);color:var(--muted)}
 .fp-bar{position:relative;height:10px;border-radius:999px;background:var(--accent-soft);overflow:hidden}
-.fp-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--brass));transition:width .35s linear;overflow:hidden}
+.fp-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--brass));transition:width .12s linear;overflow:hidden}
 .fp-bar i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px);background-size:22.6px 100%;animation:fpstripe .6s linear infinite}
 @keyframes fpstripe{to{background-position:22.6px 0}}
 .fprog.done .fp-bar i{background:var(--yea);transition:width .3s var(--out),background .2s}
@@ -1357,11 +1357,20 @@ function gradePrompt(f,ans){
   const stimTxt=!f.stim?"(none; answer from course knowledge)":aria?plain(f.stim.replace(/<div class="qa-chart"[\s\S]*?<\/div>\s*<div class="qa-key"[\s\S]*?<\/div>/,""))+"\nChart data: "+aria:plain(f.stim);
   return `FRQ type: ${f.type}\n\nStimulus/prompt:\n${stimTxt}\n${f.lead?plain(f.lead)+"\n":""}\nRubric (one point each${f.essay?"; evidence points E1, E2 and E3 are cumulative":""}):\n${rub}\n\n${f.essay?"Essay:":"Student responses (score each part only from that part's answer):"}\n${resp}`;
 }
-async function gradeAI(f,ans){
-  const m=await getModel();
-  const run=m.generateContent(gradePrompt(f,ans));
-  const r=await Promise.race([run,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),60000))]);
-  const j=JSON.parse(r.response.text());
+async function gradeAI(f,ans,on=()=>{}){
+  const work=(async()=>{
+    on({phase:"connect"});const m=await getModel();
+    on({phase:"read"});
+    let txt="";
+    if(m.generateContentStream){
+      const res=await m.generateContentStream(gradePrompt(f,ans));
+      for await(const ch of res.stream){let t="";try{t=ch.text()}catch(e){}if(t){txt+=t;on({phase:"stream",text:txt})}}
+      if(!txt.trim()){const r=await res.response;txt=r.text()}
+    }else{const r=await m.generateContent(gradePrompt(f,ans));txt=r.response.text();on({phase:"stream",text:txt})}
+    return txt;
+  })();
+  const txt=await Promise.race([work,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),60000))]);
+  const j=JSON.parse(txt);
   const byId=Object.fromEntries((j.points||[]).map(p=>[p.id,p]));
   return {mode:"ai",summary:j.summary||"",points:f.points.map(p=>{const g=byId[p.id]||{};const src=f.essay?ans.E||"":ans[p.part]||"";
     const q=String(g.quote||"").trim();return {id:p.id,earned:!!g.earned,quote:q&&src.includes(q)?q:"",feedback:g.feedback||""}})};
@@ -1398,9 +1407,9 @@ function renderFrq(){
       <textarea id="fa-${p.id}" data-p="${p.id}" rows="${f.essay?16:5}" maxlength="${f.essay?9000:2500}" placeholder="${f.essay?"Thesis first, then your evidence, reasoning, and a response to the other side…":"Type your answer for part "+p.id+"…"}">${esc(ans[p.id]||"")}</textarea>
       <span class="wc" id="wc-${p.id}">${words(ans[p.id]||"")} words</span></div>`).join("")}
     <div class="fprog" id="f-prog" hidden role="status" aria-live="polite">
-      <div class="fp-top"><span class="fp-msg" id="fp-msg">Sending your answer…</span><span class="fp-t" id="fp-t">0s</span></div>
+      <div class="fp-top"><span class="fp-msg" id="fp-msg">Connecting to the grader…</span><span class="fp-t" id="fp-t">0s</span></div>
       <div class="fp-bar"><i id="fp-fill"></i></div>
-      <ol class="fp-steps" id="fp-steps"><li>Send</li><li>Read</li><li>Score points</li><li>Feedback</li></ol>
+      <ol class="fp-steps" id="fp-steps"><li>Connect</li><li>Read</li><li>Score points</li><li>Feedback</li></ol>
     </div>
     <p class="ferr" id="f-err" role="alert" hidden></p>
     <div class="actions"><button class="btn quiet" id="f-self">Check with rubric</button>
@@ -1420,7 +1429,7 @@ function renderFrq(){
     err("");FQ.busy=true;FQ.last=Date.now();g.disabled=true;g.classList.add("loading");g.textContent="Grading…";
     P.querySelectorAll("textarea").forEach(t=>t.readOnly=true);
     const prog=gradeProgress(f,ans0());
-    try{const r=await gradeAI(f,ans0());await prog.finish();FQ.res=r;FQ.view="result";renderFrq();scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
+    try{const r=await gradeAI(f,ans0(),prog.update);await prog.finish();FQ.res=r;FQ.view="result";renderFrq();scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
     catch(e){prog.fail();console.warn("FRQ grading failed:",e);
       P.querySelectorAll("textarea").forEach(t=>t.readOnly=false);g.disabled=false;g.classList.remove("loading");g.textContent="Grade";
       err(aiErr(e)+" You can still check it with the rubric.");
@@ -1431,21 +1440,43 @@ function renderFrq(){
 }
 function gradeProgress(f,ans){
   const box=$("#f-prog"),fill=$("#fp-fill"),msg=$("#fp-msg"),tm=$("#fp-t"),steps=[...$("#fp-steps").children];
-  const w=Object.values(ans).reduce((n,s)=>n+words(s||""),0);
-  const est=Math.min(40,7+w*0.035+f.points.length*0.8)*1000,t0=performance.now();
-  box.hidden=false;box.classList.remove("done","bad");replay(box,"rise");
+  const N=f.points.length,t0=performance.now();
+  // learned timings from earlier grades on this device (rough defaults the first time)
+  const st=Object.assign({conn:1800,ttft:3500,cpp:300,cps:350},store.get("mid-grade-stats",{}));
+  const connExp=ai?250:st.conn,expChars=st.cpp*N;
+  const ptsTxt=()=>{const i=txt.search(/"summary"\s*:/);return i<0?txt:txt.slice(0,i)};
+  const started=()=>Math.max(0,(ptsTxt().match(/\{/g)||[]).length-1),doneN=()=>Math.min(N,(ptsTxt().match(/\}/g)||[]).length);
+  const seg=[[0,12],[12,35],[35,93],[93,98]];
+  let phase=0,phaseT=t0,disp=0,txt="",tConn=0,tFirst=0,last=-1,longWait=false;
+  box.hidden=false;box.classList.remove("done","bad");replay(box,"rise");fill.style.transition="none";fill.style.width="0%";
   box.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"nearest"});
-  const stage=x=>x<.12?0:x<.38?1:x<.78?2:3;
-  const labels=["Sending your answer…","Reading your answer…",`Checking ${f.points.length} rubric points…`,"Writing your feedback…"];
-  let last=-1;
-  const tick=()=>{const t=performance.now()-t0,x=t/est;
-    const pct=Math.min(95,100*(1-Math.exp(-2.3*x)));fill.style.width=pct.toFixed(1)+"%";
-    tm.textContent=Math.floor(t/1000)+"s";
-    const s=stage(x);if(s!==last){last=s;steps.forEach((li,i)=>{li.classList.toggle("on",i<=s);li.classList.toggle("now",i===s)});replay(msg,"swap")}
-    msg.textContent=x>1.7?"Taking a little longer than usual… still working":labels[s];};
-  tick();const iv=setInterval(tick,120);
+  const ease=(t,exp)=>1-Math.exp(-1.9*t/Math.max(exp,200));
+  const target=()=>{const now=performance.now(),dt=now-phaseT,[a,b]=seg[phase];
+    if(phase===0)return a+(b-a)*0.95*ease(dt,connExp);
+    if(phase===1)return a+(b-a)*0.95*ease(dt,st.ttft);
+    if(phase>=2){const byChars=ptsTxt().length/expChars,byDone=doneN()/N;
+      let fr=Math.min(.98,Math.max(byChars,byDone));if(phase===3)return seg[3][0]+(seg[3][1]-seg[3][0])*ease(dt,800);
+      return a+(b-a)*fr}};
+  const label=()=>{const k=Math.min(N,Math.max(1,started()));
+    if(longWait)return "Taking a little longer than usual… still working";
+    return phase===0?"Connecting to the grader…":phase===1?"Reading your answer…":phase===2?`Scoring point ${k} of ${N}…`:"Writing your feedback…"};
+  const draw=()=>{const tg=target();disp+=(tg-disp)*(REDUCE?1:.22);fill.style.width=disp.toFixed(1)+"%";
+    const now=performance.now();tm.textContent=Math.floor((now-t0)/1000)+"s";
+    longWait=phase===1&&now-phaseT>Math.max(9000,st.ttft*2.6);
+    if(phase!==last){last=phase;steps.forEach((li,i)=>{li.classList.toggle("on",i<=phase);li.classList.toggle("now",i===phase)});replay(msg,"swap")}
+    const l=label();if(msg.textContent!==l)msg.textContent=l;};
+  draw();const iv=setInterval(draw,80);
+  const set=p=>{if(p>phase){phase=p;phaseT=performance.now()}};
+  const avg=(k,v)=>{st[k]=st[k]?Math.round(st[k]*0.6+v*0.4):Math.round(v)};
   return{
-    finish:()=>new Promise(res=>{clearInterval(iv);fill.style.width="100%";box.classList.add("done");
+    update:ev=>{const now=performance.now();
+      if(ev.phase==="read"){tConn=now-t0;set(1)}
+      else if(ev.phase==="stream"){if(!tFirst)tFirst=now;txt=ev.text;set(2);if(/"summary"\s*:/.test(txt))set(3)}},
+    finish:()=>new Promise(res=>{clearInterval(iv);
+      if(tConn>400)avg("conn",tConn);
+      if(tFirst){avg("ttft",tFirst-t0-tConn);avg("cpp",Math.max(100,ptsTxt().length/N));}
+      store.set("mid-grade-stats",{conn:st.conn,ttft:st.ttft,cpp:st.cpp,cps:st.cps});
+      fill.style.transition="";fill.style.width="100%";box.classList.add("done");
       steps.forEach(li=>{li.classList.add("on");li.classList.remove("now")});msg.textContent="Done!";replay(msg,"swap");setTimeout(res,REDUCE?0:380)}),
     fail:()=>{clearInterval(iv);box.classList.add("bad");setTimeout(()=>{box.hidden=true},REDUCE?0:900)}
   };
