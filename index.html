@@ -210,11 +210,11 @@ kbd{font:500 11.5px var(--mono);border:1px solid var(--line);border-bottom-width
 @keyframes cardin{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.96)}}
 @keyframes flyout{to{opacity:0;transform:translate(calc(var(--dir)*115%),-4%) rotate(calc(var(--dir)*13deg))}}
 @keyframes streak{0%{opacity:0;transform:scale(.4) rotate(-8deg)}70%{transform:scale(1.12) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-.panel.pin{animation:pin .26s var(--out)}
-header h1{animation:rise .5s var(--out) both}
-header .eyebrow{animation:rise .5s var(--out) both}
-header .sub{animation:rise .5s .08s var(--out) both}
-.tally{animation:rise .5s .14s var(--out) both}
+.panel.pin{animation:panin .3s var(--out)}
+header h1{animation:rise .55s calc(var(--boot) + .06s) var(--out) both}
+header .eyebrow{animation:rise .55s var(--boot) var(--out) both}
+header .sub{animation:rise .55s calc(var(--boot) + .14s) var(--out) both}
+.tally{animation:rise .55s calc(var(--boot) + .2s) var(--out) both}
 .tally b.bump{animation:bump .42s var(--spring)}
 .badge.bump{animation:bump .42s var(--spring)}
 .mini .g,.mini .r{display:inline-block}
@@ -247,6 +247,68 @@ header .sub{animation:rise .5s .08s var(--out) both}
 .tbar i{width:0;transition:width .8s var(--out)}
 .score{animation:rise .4s var(--out) both}
 .fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* ================= splash + extra motion ================= */
+:root{--boot:0s}
+html.sp{--boot:1.2s}
+html.sp body{overflow:hidden}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(120% 90% at 50% 38%,#2c4c9f 0%,#1c2f6a 55%,#111c42 100%);
+  animation:spout .62s 1.15s cubic-bezier(.76,0,.24,1) forwards;cursor:pointer}
+#splash.skip{animation:spout2 .34s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes spout{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes spout2{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.sp-in{display:grid;justify-items:center;gap:6px;animation:spup .5s 1.08s cubic-bezier(.6,0,.4,1) forwards}
+#splash.skip .sp-in{animation:spup .25s forwards}
+@keyframes spup{to{opacity:0;transform:translateY(-36px) scale(.97)}}
+.sp-logo{width:96px;height:96px;overflow:visible;margin-bottom:14px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.sp-logo *{transform-box:fill-box}
+.sp-tile{transform-origin:center;animation:sptile .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes sptile{from{opacity:0;transform:scale(.4) rotate(-12deg)}}
+.sp-step,.sp-slab,.sp-beam{transform-origin:center;animation:spx .42s cubic-bezier(.2,.8,.2,1) both}
+.sp-step{animation-delay:.22s}.sp-slab{animation-delay:.3s}.sp-beam{animation-delay:.62s}
+@keyframes spx{from{transform:scaleX(0)}}
+.sp-col{transform-origin:bottom;animation:spcol .42s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.38s + var(--i)*.06s)}
+@keyframes spcol{from{transform:scaleY(0)}}
+.sp-roof{transform-origin:bottom;animation:sproof .5s .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes sproof{from{opacity:0;transform:translateY(-14px) scale(.85)}}
+.sp-dot{transform-origin:center;animation:spdot .5s .9s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes spdot{from{transform:scale(0)}}
+.sp-t{margin:0;font:400 clamp(40px,11vw,58px)/1 var(--display,Georgia),Georgia,serif;letter-spacing:.01em;display:flex}
+.sp-t span{display:inline-block;animation:splet .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.5s + var(--i)*.045s)}
+@keyframes splet{from{opacity:0;transform:translateY(22px) rotate(6deg)}}
+.sp-line{width:120px;height:3px;border-radius:3px;background:#D8AE5C;transform-origin:left;animation:spx .5s .82s cubic-bezier(.2,.8,.2,1) both;margin:6px 0 8px}
+.sp-s{margin:0;font:600 14px/1.3 "Public Sans",system-ui,sans-serif;letter-spacing:.04em;opacity:.85;animation:spfade .45s .86s ease-out both}
+.sp-by{margin:18px 0 0;font:600 12.5px/1 "Public Sans",system-ui,sans-serif;opacity:.78;letter-spacing:.03em;animation:spfade .45s .96s ease-out both}
+@keyframes spfade{from{opacity:0;transform:translateY(8px)}}
+.sp-logo{animation:spglow 1.1s .95s ease-out both}
+@keyframes spglow{0%{filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}40%{filter:drop-shadow(0 0 22px rgba(216,174,92,.55))}100%{filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}html.sp{--boot:0s}html.sp body{overflow:auto}}
+
+.tabs{animation:rise .55s calc(var(--boot) + .24s) var(--out) both}
+main{animation:rise .6s calc(var(--boot) + .32s) var(--out) both}
+footer{animation:rise .6s calc(var(--boot) + .4s) var(--out) both}
+@keyframes panin{from{opacity:0;transform:translateX(var(--px,0px)) translateY(4px)}}
+.tab[aria-selected="true"]{animation:tabpop .34s var(--spring)}
+@keyframes tabpop{40%{transform:scale(1.06)}}
+.seg button.pop{animation:pop .36s var(--spring)}
+#scrollbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;background:linear-gradient(90deg,var(--accent),var(--brass));transform-origin:left;transform:scaleX(0);pointer-events:none}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .5s var(--out),transform .6s var(--out)}
+.rv.in{opacity:1;transform:none}
+.rv .g-pts li,.rv .g-col{opacity:0;transform:translateY(10px);transition:opacity .4s var(--out),transform .45s var(--out);transition-delay:calc(var(--i,0)*45ms + 90ms)}
+.rv.in .g-pts li,.rv.in .g-col{opacity:1;transform:none}
+.g-nav button{transition:transform .15s var(--out),border-color .15s,color .15s,background .15s}
+.g-nav button:hover{transform:translateY(-2px)}
+.g-nav button:active{transform:scale(.95)}
+.g-voc>div{transition:background .2s,transform .2s var(--out)}
+@media (hover:hover){.g-voc>div:hover{background:var(--accent-soft);transform:translateX(3px)}.missed-list li{transition:transform .2s var(--out)}.missed-list li:hover{transform:translateX(3px)}}
+.tally>div{transition:transform .2s var(--spring)}
+.tally>div:hover{transform:translateY(-2px)}
+.byline{margin-top:8px;font-size:12.5px}
+.byline b{background:linear-gradient(90deg,var(--accent),var(--brass)) 0 100%/0 2px no-repeat;padding-bottom:1px;transition:background-size .35s var(--out);color:var(--ink)}
+.byline:hover b{background-size:100% 2px}
+.byline svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px;transition:transform .4s var(--spring)}
+.byline:hover svg{transform:rotate(-10deg) scale(1.15)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* ---------- FRQ ---------- */
@@ -310,6 +372,9 @@ header .sub{animation:rise .5s .08s var(--out) both}
 </style>
 </head>
 <body>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("sp")}catch(e){}</script>
+<div id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 64 64" aria-hidden="true"><rect class="sp-tile" width="64" height="64" rx="14" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/><rect class="sp-step" x="7" y="53" width="50" height="3.5" rx="1" fill="#D8AE5C"/><rect class="sp-slab" x="10" y="47.5" width="44" height="4" rx="1" fill="#fff"/><g fill="#fff"><rect class="sp-col" style="--i:0" x="14" y="29" width="5" height="17"/><rect class="sp-col" style="--i:1" x="24.33" y="29" width="5" height="17"/><rect class="sp-col" style="--i:2" x="34.67" y="29" width="5" height="17"/><rect class="sp-col" style="--i:3" x="45" y="29" width="5" height="17"/></g><rect class="sp-beam" x="10" y="22.5" width="44" height="4" rx="1" fill="#fff"/><path class="sp-roof" d="M32 9 L54 21 H10 Z" fill="#fff"/><circle class="sp-dot" cx="32" cy="17" r="2.4" fill="#D8AE5C"/></svg><p class="sp-t"><span style="--i:0">A</span><span style="--i:1">P</span><span style="--i:2">&nbsp;</span><span style="--i:3">G</span><span style="--i:4">o</span><span style="--i:5">v</span></p><div class="sp-line"></div><p class="sp-s">Midterm · Units 1 &amp; 2</p><p class="sp-by">Made by Shrey</p></div></div>
+<div id="scrollbar"></div>
 <div class="wrap">
   <header>
     <div>
@@ -366,7 +431,7 @@ header .sub{animation:rise .5s .08s var(--out) both}
     <section class="panel" id="p-missed" role="tabpanel" aria-labelledby="tab-missed" hidden><div id="missed-body"></div></section>
   </main>
 
-  <footer>Covers the vocab lists and topics from Tests 1–6 (Topics 1.1–2.15). Progress is saved on your own device only; FRQ answers leave it only when you choose AI grading.</footer>
+  <footer>Covers the vocab lists and topics from Tests 1–6 (Topics 1.1–2.15). Progress is saved on your own device only; FRQ answers leave it only when you choose AI grading.<p class="byline"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><path d="M32 9 L54 21 H10 Z" fill="var(--surface)"/><rect x="10" y="22.5" width="44" height="4" fill="var(--surface)"/><g fill="var(--surface)"><rect x="14" y="29" width="5" height="17"/><rect x="24.33" y="29" width="5" height="17"/><rect x="34.67" y="29" width="5" height="17"/><rect x="45" y="29" width="5" height="17"/></g><rect x="10" y="47.5" width="44" height="4" fill="var(--surface)"/><rect x="7" y="53" width="50" height="3.5" fill="var(--brass)"/></svg>Made by <b>Shrey</b></p></footer>
 </div>
 
 <script src="config.js"></script>
@@ -858,8 +923,10 @@ function moveInd(instant){const t=document.querySelector('.tab[aria-selected="tr
   if(instant)tabInd.style.transition="none";tabInd.style.width=t.offsetWidth+"px";tabInd.style.transform=`translateX(${t.offsetLeft}px)`;
   if(instant){void tabInd.offsetWidth;tabInd.style.transition=""}}
 addEventListener("resize",()=>moveInd(true));
+const TABS=["guide","quiz","flash","sort","frq","missed"];
 function showTab(name){
-  const changed=name!==active;active=name;
+  const changed=name!==active,dir=TABS.indexOf(name)-TABS.indexOf(active);active=name;
+  if(changed)$("#p-"+name).style.setProperty("--px",(dir>0?28:dir<0?-28:0)+"px");
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===name));
   ["guide","quiz","flash","sort","frq","missed"].forEach(p=>$("#p-"+p).hidden=p!==name);
   moveInd(false);if(changed)replay($("#p-"+name),"pin");
@@ -1138,6 +1205,7 @@ function renderGuide(){
       ${s.grid?`<p class="flabel g-grid-t">${esc(s.grid.title)}</p><div class="g-grid">${s.grid.cols.map(([t,items])=>`<div class="g-col"><h3>${esc(t)}</h3><ul>${items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>`:""}
       ${voc.length?`<dl class="g-voc">${voc.map(t=>`<div><dt><span>Vocab #${t.n}</span>${esc(t.t)}</dt><dd>${esc(t.d)}</dd></div>`).join("")}</dl>`:""}
       <button class="btn ghost g-go" data-quiz="${c}">Quiz me on this topic · ${n} questions</button></section>`}).join("")}`;
+  revealGuide();
   $("#guide-body").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{const el=$("#g-"+b.dataset.go);if(el)el.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"})}));
   $("#guide-body").querySelectorAll("[data-quiz]").forEach(b=>b.addEventListener("click",()=>{const k=topicKeys(b.dataset.quiz);startQuiz(balancedPick(k,k.length));scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}));
 }
@@ -1315,6 +1383,35 @@ function renderFrqResult(f){
   $("#r-rev").addEventListener("click",()=>{FQ.view="write";renderFrq()});
   const s=$("#r-self");if(s)s.addEventListener("click",()=>{FQ.view="self";FQ.checks=Object.fromEntries(r.points.map(p=>[p.id,p.earned]));renderFrq()});
 }
+
+
+/* ---------- splash, scroll progress, reveals ---------- */
+(function(){
+  const sp=document.getElementById("splash"),root=document.documentElement;
+  if(!sp)return;
+  const done=()=>{root.classList.remove("sp");sp.remove()};
+  if(REDUCE){done();return}
+  const skip=e=>{if(sp.classList.contains("skip"))return;if(e)e.preventDefault();sp.classList.add("skip");root.classList.remove("sp")};
+  sp.addEventListener("pointerdown",skip);
+  addEventListener("keydown",function k(){removeEventListener("keydown",k);skip()},{once:true});
+  setTimeout(()=>root.classList.remove("sp"),1150);
+  sp.addEventListener("animationend",e=>{if(e.target===sp)done()});
+  setTimeout(()=>{if(document.body.contains(sp))done()},2600);
+})();
+(function(){
+  const bar=document.getElementById("scrollbar");if(!bar)return;let raf=0;
+  const upd=()=>{raf=0;const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`};
+  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd();
+})();
+let revealIO=null;
+function revealGuide(){
+  if(REDUCE||!("IntersectionObserver" in window))return;
+  if(!revealIO)revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll("#guide-body .g-sec").forEach(s=>{
+    s.querySelectorAll(".g-pts li,.g-col").forEach((el,i)=>el.style.setProperty("--i",Math.min(i,10)));
+    s.classList.add("rv");revealIO.observe(s)});
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".seg button");if(b&&!REDUCE)requestAnimationFrame(()=>replay(b,"pop"))});
 
 /* ---------- keyboard ---------- */
 document.addEventListener("keydown",e=>{
