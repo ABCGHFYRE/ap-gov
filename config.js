@@ -12,5 +12,5 @@ window.APGOV_CONFIG = {
     appId: "1:1094284242299:web:899e10a6a96d9f75b221de"
   },
   recaptchaEnterpriseKey: "6LcX4EYuAAAAAJOT_8pSej-IRtia6XyFBfTJXNo0",   // reCAPTCHA Enterprise site key used for App Check
-  model: "gemini-3.8-flash"     // free-tier Gemini model (no billing required)
+  model: "gemini-3.5-flash-lite" // Flash-Lite: highest free daily quota (no billing required)
 };
