@@ -1425,18 +1425,26 @@ async function sdkText(f,ans,on){
 // Route 2: same request sent directly (no SDK files to download), for networks/proxies that break the SDK
 let acTok=null;
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.async=true;s.onload=res;s.onerror=()=>rej(new Error("network: script load failed"));document.head.appendChild(s)})}
-async function appCheckToken(){
-  if(!CFG.recaptchaEnterpriseKey)return null;
-  if(acTok&&acTok.exp>Date.now()+60000)return acTok.token;
-  if(!(window.grecaptcha&&window.grecaptcha.enterprise&&window.grecaptcha.enterprise.execute))
-    await loadScript("https://www.google.com/recaptcha/enterprise.js?render="+encodeURIComponent(CFG.recaptchaEnterpriseKey));
+let rcWidget=null;
+async function recaptchaToken(){
+  const key=CFG.recaptchaEnterpriseKey;
+  const has=()=>window.grecaptcha&&window.grecaptcha.enterprise&&window.grecaptcha.enterprise.render;
+  if(!has())await loadScript("https://www.google.com/recaptcha/enterprise.js?render=explicit");
   const ge=window.grecaptcha.enterprise;
   await new Promise(r=>ge.ready(r));
-  const rt=await ge.execute(CFG.recaptchaEnterpriseKey,{action:"fire_app_check"});
+  // same method the Firebase SDK uses: an invisible widget, then execute it by id
+  if(rcWidget===null){const d=document.createElement("div");d.style.display="none";document.body.appendChild(d);
+    rcWidget=ge.render(d,{sitekey:key,size:"invisible"})}
+  return await ge.execute(rcWidget,{action:"fire_app_check"});
+}
+async function appCheckToken(force){
+  if(!CFG.recaptchaEnterpriseKey)return null;
+  if(!force&&acTok&&acTok.exp>Date.now()+60000)return acTok.token;
+  const rt=await recaptchaToken();
   const c=CFG.firebase;
   const r=await fetch(`https://content-firebaseappcheck.googleapis.com/v1/projects/${c.projectId}/apps/${c.appId}:exchangeRecaptchaEnterpriseToken?key=${c.apiKey}`,
     {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({recaptcha_enterprise_token:rt})});
-  if(!r.ok)throw new Error(r.status+" app check exchange failed");
+  if(!r.ok){let m="";try{const j=await r.json();m=(j.error&&(j.error.status+" "+j.error.message))||""}catch(e){}throw new Error(r.status+" app check: "+m)}
   const j=await r.json();acTok={token:j.token,exp:Date.now()+(parseFloat(j.ttl)||3600)*1000};return j.token;
 }
 async function directText(f,ans,on){
