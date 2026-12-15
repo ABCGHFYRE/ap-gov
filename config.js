@@ -12,5 +12,6 @@ window.APGOV_CONFIG = {
     appId: "1:1094284242299:web:899e10a6a96d9f75b221de"
   },
   recaptchaEnterpriseKey: "6LcX4EYuAAAAAJOT_8pSej-IRtia6XyFBfTJXNo0",   // reCAPTCHA Enterprise site key used for App Check
+  proxyUrl: "",                 // Cloudflare grading server (grader-worker.js); used when Firebase is blocked
   model: "gemini-3.5-flash-lite" // Flash-Lite: highest free daily quota (no billing required)
 };

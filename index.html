@@ -1447,21 +1447,15 @@ async function appCheckToken(force){
   if(!r.ok){let m="";try{const j=await r.json();m=(j.error&&(j.error.status+" "+j.error.message))||""}catch(e){}throw new Error(r.status+" app check: "+m)}
   const j=await r.json();acTok={token:j.token,exp:Date.now()+(parseFloat(j.ttl)||3600)*1000};return j.token;
 }
-async function directText(f,ans,on){
-  on({phase:"retry"});
-  const c=CFG.firebase,V="13.4.0";
-  // if the bot check refuses this network, still send the request: it works whenever App Check isn't enforced
-  let tok=null;try{tok=await appCheckToken()}catch(e){console.warn("App Check token unavailable:",e)}
-  const str={type:"string"};
-  const body={contents:[{role:"user",parts:[{text:gradePrompt(f,ans)}]}],systemInstruction:{role:"system",parts:[{text:GRADER_SYS}]},
-    generationConfig:{responseMimeType:"application/json",temperature:0.2,responseSchema:{type:"object",properties:{
-      points:{type:"array",items:{type:"object",properties:{id:str,earned:{type:"boolean"},quote:str,feedback:str},required:["id","earned","quote","feedback"]}},
+function gradeBody(f,ans,upper){
+  const T=t=>upper?t.toUpperCase():t,str={type:T("string")};
+  return {contents:[{role:"user",parts:[{text:gradePrompt(f,ans)}]}],systemInstruction:{role:"system",parts:[{text:GRADER_SYS}]},
+    generationConfig:{responseMimeType:"application/json",temperature:0.2,responseSchema:{type:T("object"),properties:{
+      points:{type:T("array"),items:{type:T("object"),properties:{id:str,earned:{type:T("boolean")},quote:str,feedback:str},required:["id","earned","quote","feedback"]}},
       summary:str},required:["points","summary"]}}};
-  const hd={"Content-Type":"application/json","x-goog-api-key":c.apiKey,"x-goog-api-client":`gl-js/${V} fire/${V}`,"X-Firebase-Appid":c.appId};
-  if(tok)hd["X-Firebase-AppCheck"]=tok;
-  const url=`https://firebasevertexai.googleapis.com/v1beta/projects/${c.projectId}/models/${CFG.model||"gemini-3.5-flash-lite"}:streamGenerateContent?alt=sse`;
-  const r=await fetch(url,{method:"POST",headers:hd,body:JSON.stringify(body)});
-  if(!r.ok){let m="";try{const j=await r.json();m=(j.error&&(j.error.status+" "+j.error.message))||""}catch(e){}throw new Error(r.status+" "+m)}
+}
+async function readSSE(r,on){
+  if(!r.ok){let m="";try{const j=await r.json();m=(j.error&&((j.error.status||"")+" "+(j.error.message||"")))||""}catch(e){}throw new Error(r.status+" "+m)}
   let txt="",buf="";
   const eat=line=>{line=line.trim();if(!line.startsWith("data:"))return;try{const d=JSON.parse(line.slice(5));
     const ps=(((d.candidates||[])[0]||{}).content||{}).parts||[];ps.forEach(x=>{if(x.text)txt+=x.text});if(txt)on({phase:"stream",text:txt})}catch(e){}};
@@ -1471,6 +1465,22 @@ async function directText(f,ans,on){
   else{(await r.text()).split("\n").forEach(eat)}
   if(!txt.trim())throw new Error("empty response");
   return txt;
+}
+// Route 2: Firebase, sent directly (no SDK files to download)
+async function directText(f,ans,on,first){
+  on({phase:first?"read":"retry"});
+  const c=CFG.firebase,V="13.4.0";
+  // if the bot check refuses this network, still send the request: it works whenever App Check isn't enforced
+  let tok=null;try{tok=await appCheckToken()}catch(e){console.warn("App Check token unavailable:",e)}
+  const hd={"Content-Type":"application/json","x-goog-api-key":c.apiKey,"x-goog-api-client":`gl-js/${V} fire/${V}`,"X-Firebase-Appid":c.appId};
+  if(tok)hd["X-Firebase-AppCheck"]=tok;
+  const url=`https://firebasevertexai.googleapis.com/v1beta/projects/${c.projectId}/models/${CFG.model||"gemini-3.5-flash-lite"}:streamGenerateContent?alt=sse`;
+  return readSSE(await fetch(url,{method:"POST",headers:hd,body:JSON.stringify(gradeBody(f,ans,false))}),on);
+}
+// Route 3: the site's own grading server (Cloudflare Worker) — no bot check, works behind VPNs
+async function proxyText(f,ans,on,first){
+  on({phase:first?"read":"retry"});
+  return readSSE(await fetch(CFG.proxyUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(gradeBody(f,ans,true))}),on);
 }
 function parseGrade(f,ans,txt){
   const j=JSON.parse(txt);
@@ -1567,12 +1577,16 @@ function renderFrq(){
     err("");FQ.busy=true;FQ.last=Date.now();g.disabled=true;g.classList.add("loading");g.textContent="Grading…";
     P.querySelectorAll("textarea").forEach(t=>t.readOnly=true);
     const prog=gradeProgress(f,ans0());
-    try{const A0=ans0();let r;
-      try{if(FQ.sdkBroken)throw new Error("skipped: SDK failed earlier");r=await gradeAI(f,A0,prog.update)}
-      catch(e1){console.warn("Grader route 1 failed:",e1);
-        if(e1 instanceof SyntaxError||/unexpected|syntax|module|dynamically imported|script|skipped/i.test(String(e1&&e1.message)))FQ.sdkBroken=true;
-        try{r=parseGrade(f,A0,await withTimeout(directText(f,A0,prog.update),60000))}
-        catch(e2){console.warn("Grader route 2 failed:",e2);r=quickGrade(f,A0);r.why=errDetail(e2);r.busy=/429|quota|exhausted|rate/i.test(errDetail(e2)+errDetail(e1))}}
+    try{const A0=ans0();let r=null;const errs=[];
+      // try each way of reaching the grader; remember which one works on this device
+      let routes=[["sdk",()=>sdkText(f,A0,prog.update)],["direct",i=>directText(f,A0,prog.update,i===0)]];
+      if(FQ.sdkBroken)routes=routes.slice(1);
+      if(CFG.proxyUrl){const px=["proxy",i=>proxyText(f,A0,prog.update,i===0)];if(store.get("mid-route","")==="proxy")routes.unshift(px);else routes.push(px)}
+      for(let i=0;i<routes.length&&!r;i++){const [name,run]=routes[i];
+        try{r=parseGrade(f,A0,await withTimeout(run(i),60000));store.set("mid-route",name==="proxy"?"proxy":"")}
+        catch(e){console.warn(`Grader route "${name}" failed:`,e);errs.push(name+": "+errDetail(e));
+          if(name==="sdk"&&(e instanceof SyntaxError||/unexpected|syntax|module|dynamically imported|script/i.test(String(e&&e.message))))FQ.sdkBroken=true}}
+      if(!r){r=quickGrade(f,A0);r.why=errs.join(" | ");r.busy=/429|quota|exhausted|rate/i.test(r.why)}
       await prog.finish();FQ.res=r;FQ.view="result";renderFrq();scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
     catch(e){prog.fail();console.warn("FRQ grading failed:",e);
       P.querySelectorAll("textarea").forEach(t=>t.readOnly=false);g.disabled=false;g.classList.remove("loading");g.textContent="Grade";
