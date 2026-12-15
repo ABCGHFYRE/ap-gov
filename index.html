@@ -1450,7 +1450,8 @@ async function appCheckToken(force){
 async function directText(f,ans,on){
   on({phase:"retry"});
   const c=CFG.firebase,V="13.4.0";
-  const tok=await appCheckToken();
+  // if the bot check refuses this network, still send the request: it works whenever App Check isn't enforced
+  let tok=null;try{tok=await appCheckToken()}catch(e){console.warn("App Check token unavailable:",e)}
   const str={type:"string"};
   const body={contents:[{role:"user",parts:[{text:gradePrompt(f,ans)}]}],systemInstruction:{role:"system",parts:[{text:GRADER_SYS}]},
     generationConfig:{responseMimeType:"application/json",temperature:0.2,responseSchema:{type:"object",properties:{
