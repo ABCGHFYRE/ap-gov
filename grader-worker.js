@@ -32,8 +32,11 @@ export default {
       if (pdf !== null) {
         if (!allowed) return json(403, { error: { message: "Only the AP Gov study site can use this" } });
         if (!/^ap\d\d-frq-us-gov-pol(-set-\d)?$/.test(pdf)) return json(400, { error: { message: "Not an AP Gov FRQ PDF" } });
-        const upstream = await fetch(`https://apcentral.collegeboard.org/media/pdf/${pdf}.pdf`,
-          { cf: { cacheTtl: 86400, cacheEverything: true } });
+        const upstream = await fetch(`https://apcentral.collegeboard.org/media/pdf/${pdf}.pdf`, {
+          // College Board refuses requests that don't say what's asking (Workers send no User-Agent by default)
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; AP-Gov-study-site/1.0; +https://abcghfyre.github.io/ap-gov/)", "Accept": "application/pdf,*/*" },
+          cf: { cacheTtl: 86400, cacheEverything: true },
+        });
         if (!upstream.ok) return json(upstream.status, { error: { message: "College Board PDF unavailable" } });
         const headers = new Headers(cors);
         headers.set("Content-Type", "application/pdf");
