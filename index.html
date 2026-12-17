@@ -367,6 +367,15 @@ details.acc summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--
 .cb-zoom{position:absolute;top:10px;right:10px;width:86px;padding:7px 0;border:0;border-radius:999px;background:rgba(20,32,58,.82);color:#fff;font:600 12.5px/1 var(--sans,inherit);cursor:pointer;backdrop-filter:blur(4px)}
 .cb-zoom:hover{background:rgba(20,32,58,.95)}
 @media (max-width:600px){.cb-zoom{top:6px;right:6px;width:auto;padding:5px 9px;font-size:11px;opacity:.85}}
+@media (min-width:1080px){
+  #p-frq:has(.frq-split){--W:min(1340px,calc(100vw - 48px));width:var(--W);margin-left:calc((100% - var(--W)) / 2)}
+  .frq-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px;align-items:start;margin-top:18px}
+  .split-q{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:var(--r)}
+  .split-q .cb,.split-q .stim{margin:0}
+  .split-a>.lead:first-child{margin-top:0}
+  .split-a>.fpart:first-child{margin-top:0}
+  .split-a textarea{min-height:150px}
+}
 .cb-nopdf{padding:18px;border:1.5px dashed var(--line);border-radius:var(--r);display:grid;gap:10px;justify-items:start;background:var(--paper)}
 .cb-nopdf p{margin:0}
 .cb figcaption{font-size:12.5px;line-height:1.5;color:var(--muted)}
@@ -1713,11 +1722,12 @@ function renderFrq(){
   if(FQ.view==="result")return renderFrqResult(f);
   if(FQ.view==="self")return renderFrqSelf(f);
   const ans=ansOf(f),tot=f.points.length;
+  const split=!!(f.pdf||f.stim);
   P.innerHTML=`<button class="btn quiet back" id="f-back">← All FRQs</button>
     <p class="eyebrow">${f.pdf?esc(offLabel(f))+" · ":""}${esc(f.type)} · ${tot} points · about ${f.mins} minutes</p><h2 class="h2">${esc(f.title)}</h2>
-    ${f.pdf?`<figure class="cb"><div class="cb-page" id="cb-page" aria-busy="true"><div class="cb-load"><i></i>Loading the question from College Board…</div></div>
+    ${split?`<div class="frq-split"><div class="split-q">`:""}${f.pdf?`<figure class="cb"><div class="cb-page" id="cb-page" aria-busy="true"><div class="cb-load"><i></i>Loading the question from College Board…</div></div>
       <figcaption>Question: AP® United States Government and Politics ${f.year} Free-Response Questions${f.set?", "+f.set:""}, Question ${f.q} (page ${f.page}). © ${f.year} College Board. Shown from College Board’s website. <a href="${OFF_URL(f.pdf)}#page=${f.page}" target="_blank" rel="noopener">Open PDF ↗</a></figcaption></figure>`:""}
-    ${f.stim?`<div class="stim">${f.stim}</div>`:""}${f.lead?`<p class="lead">${esc(f.lead)}</p>`:""}
+    ${f.stim?`<div class="stim">${f.stim}</div>`:""}${split?`</div><div class="split-a">`:""}${f.lead?`<p class="lead">${esc(f.lead)}</p>`:""}
     ${f.parts.map(p=>`<div class="fpart"><label for="fa-${p.id}">${f.pdf?`<b>Part ${p.id}</b>`:`${f.essay?"":`<b>${p.id}.</b> `}${esc(p.ask)}`}</label>
       <textarea id="fa-${p.id}" data-p="${p.id}" rows="${f.essay?16:5}" maxlength="${f.essay?9000:2500}" placeholder="${f.essay?"Thesis first, then your evidence, reasoning, and a response to the other side…":"Type your answer for part "+p.id+"…"}">${esc(ans[p.id]||"")}</textarea>
       <span class="wc" id="wc-${p.id}">${words(ans[p.id]||"")} words</span></div>`).join("")}
@@ -1729,6 +1739,7 @@ function renderFrq(){
     <p class="ferr" id="f-err" role="alert" hidden></p>
     <div class="actions"><button class="btn quiet" id="f-self">Check with rubric</button>
       <div class="right">${aiReady()?`<button class="btn" id="f-ai">Grade</button>`:""}</div></div>
+    ${split?"</div></div>":""}
     `;
   growBars(P);if(f.pdf)showCbPage(f);
   $("#f-back").addEventListener("click",()=>{FQ.view="list";renderFrq()});
