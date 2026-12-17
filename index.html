@@ -417,6 +417,13 @@ details.acc summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--
 .qa-track{height:16px;background:var(--line);border-radius:4px;overflow:hidden}
 .qa-track i{display:block;height:100%;width:0;border-radius:4px;transition:width .7s var(--out)}
 .qa-u{background:var(--brass)} .qa-d{background:var(--accent)}
+.qa-table{width:100%;border-collapse:collapse;font:500 14px/1.3 var(--sans);background:var(--surface);border-radius:8px;overflow:hidden}
+.qa-table th,.qa-table td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.qa-table th:first-child,.qa-table td:first-child{text-align:left}
+.qa-table th{font:600 12.5px/1.3 var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.qa-table tr:last-child td{border-bottom:0}
+.qa-table td:first-child{white-space:nowrap}
+@media (max-width:600px){.qa-table{font-size:13px}.qa-table th{font-size:10.5px;letter-spacing:.02em}.qa-table th,.qa-table td{padding:7px 6px}}
 .qa-key{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 12.5px/1.3 var(--sans);color:var(--muted)}
 .qa-key span{display:flex;align-items:center;gap:6px} .qa-key i{width:12px;height:12px;border-radius:3px;flex:none}
 .rpart{margin-top:22px;display:grid;gap:10px}
@@ -850,6 +857,24 @@ const FRQS=[
    accept:["Block grants let states decide how to spend money in a broad area, which shifts power back to the states, like the 1996 welfare reform that made welfare a block grant."],
    sample:"Devolution means shifting power from the national government back to the states. Block grants do this by giving states money for a broad area with few rules, so states decide how to use it, like the 1996 welfare reform that turned welfare into a block grant run by the states."}]},
 
+{id:"ada",type:"Concept application",mins:20,title:"The ADA and unfunded mandates",
+ stim:`<p>In 1990, Congress passed the Americans with Disabilities Act (ADA), which bans discrimination against people with disabilities. The law requires state and local governments to make their buildings, public transportation, and services accessible, for example by adding ramps, elevators, and wheelchair lifts on city buses.</p>
+ <p>Congress gave states and cities little money to pay for these changes, so many governors and mayors complained that the costs came out of their own budgets. In 1995, Congress passed the Unfunded Mandates Reform Act, which made it harder to pass new requirements on states without first estimating what they would cost and how they would be paid for.</p>`,
+ lead:"After reading the scenario, respond to A, B, and C below.",
+ parts:[
+  {id:"A",ask:"Describe the type of federal requirement shown in the scenario."},
+  {id:"B",ask:"In the context of the scenario, explain how requirements like the ADA increase the power of the national government relative to the states."},
+  {id:"C",ask:"Explain how state leaders could use the Tenth Amendment to argue for more control over how they carry out policies like the ADA."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Describes an unfunded mandate: a requirement from the national government that states (and local governments) must follow, without federal money to pay for it.",
+   accept:["An unfunded mandate is a federal requirement that states must follow but the national government doesn’t give them money to pay for it."],
+   sample:"The ADA is an unfunded mandate. It is a requirement the national government places on state and local governments that they must follow, but Congress does not give them the money to pay for it."},
+  {id:"B",part:"B",label:"Part B",crit:"Explains that mandates let the national government set policy that states must follow whether or not they accept federal money (backed by the supremacy clause), so states lose choices over their own buildings, services, and budgets; connects to the scenario, e.g., states had to pay for ramps and accessible buses because Congress required it.",
+   accept:["Because of the supremacy clause, states have to follow the ADA even without federal money, so Congress decides the policy and states have to spend their own budgets on it, which shifts power to the national government."],
+   sample:"Mandates let Congress decide policy for the states, and because of the supremacy clause states must obey them whether or not they get any money. In the scenario, states and cities had to spend their own budgets on ramps and accessible buses because Congress required it, so the national government controlled how states used their own resources."},
+  {id:"C",part:"C",label:"Part C",crit:"Explains that the Tenth Amendment reserves powers not delegated to the national government to the states (or the people), so states could argue that running their own buildings, services, and budgets is a reserved power and that the national government shouldn’t dictate the details or make them pay; they could push for flexibility, waivers, or federal funding.",
+   accept:["The Tenth Amendment reserves powers not given to the national government to the states, so states could argue that how they run their own buildings and budgets is their reserved power and they should get flexibility or federal funding."],
+   sample:"The Tenth Amendment says powers not delegated to the national government are reserved to the states. State leaders could argue that running their own buildings, transit systems, and budgets is a reserved power, so Congress should let them decide how to meet the ADA’s goals or pay for the changes it requires."}]},
 {id:"raich",type:"SCOTUS comparison",mins:20,title:"Gonzales v. Raich (2005) and U.S. v. Lopez",
  stim:`<p>California’s Compassionate Use Act (1996) allows seriously ill patients to use marijuana with a doctor’s recommendation. Angel Raich and Diane Monson used marijuana that was grown at home or given to them for free, and it never crossed state lines. In 2002, federal agents seized and destroyed Monson’s plants under the federal Controlled Substances Act.</p>
  <p>Raich and Monson sued, arguing that Congress had no power to regulate marijuana that was never bought, sold, or moved between states. In <i>Gonzales v. Raich</i> (2005), the Supreme Court ruled 6–3 that Congress <b>could</b> ban homegrown marijuana, because all such marijuana, taken together, substantially affects the national market for the drug.</p>`,
@@ -870,6 +895,26 @@ const FRQS=[
    accept:["Raich strengthened national power because Congress’s commerce power can override state medical marijuana laws, reducing state control."],
    sample:"Raich shifted the balance toward the national government. It meant Congress’s commerce power reaches even local, noncommercial activity, so California’s medical marijuana law couldn’t protect patients from federal law, limiting the states’ power to set their own policies."}]},
 
+{id:"natpower",type:"Short answer",mins:15,title:"How national power grew",
+ lead:"Over time, the power of the national government has grown relative to the states. Answer A, B, C, and D.",
+ parts:[
+  {id:"A",ask:"Describe the necessary and proper clause."},
+  {id:"B",ask:"Explain how the Supreme Court’s decision in McCulloch v. Maryland (1819) expanded the power of the national government."},
+  {id:"C",ask:"Explain how Congress has used the commerce clause to expand national power."},
+  {id:"D",ask:"Describe one Supreme Court decision that limited the power of the national government over the states."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Describes the necessary and proper (elastic) clause in Article I: Congress can make all laws necessary and proper for carrying out its enumerated powers, which gives it implied powers.",
+   accept:["The necessary and proper clause (elastic clause) in Article I lets Congress make laws needed to carry out its enumerated powers, which gives it implied powers."],
+   sample:"The necessary and proper clause, also called the elastic clause, is in Article I. It lets Congress pass all laws that are necessary and proper to carry out its enumerated powers, which gives Congress implied powers."},
+  {id:"B",part:"B",label:"Part B",crit:"Explains that the Court upheld the national bank using the necessary and proper clause (implied powers) and ruled that Maryland couldn’t tax it because of the supremacy clause, which expanded what Congress can do and made federal law win over state law.",
+   accept:["The Court said Congress could create a national bank under the necessary and proper clause even though the Constitution doesn’t list it, and Maryland couldn’t tax the bank because of the supremacy clause."],
+   sample:"In McCulloch v. Maryland the Court ruled that Congress could create a national bank as an implied power under the necessary and proper clause, and that Maryland could not tax the bank because the supremacy clause makes federal law supreme. This let Congress do more than its listed powers and limited states’ ability to interfere."},
+  {id:"C",part:"C",label:"Part C",crit:"Explains that the commerce clause (Article I) lets Congress regulate interstate commerce and that Congress has read it broadly to regulate activities that affect the national economy, e.g., the Civil Rights Act of 1964 banning discrimination in hotels and restaurants (upheld in Heart of Atlanta Motel), workplace and minimum wage laws, or drug laws (Gonzales v. Raich).",
+   accept:["Congress has used its power to regulate interstate commerce to pass laws like the Civil Rights Act of 1964, which banned discrimination in hotels and restaurants because they affect interstate commerce."],
+   sample:"The commerce clause lets Congress regulate interstate commerce. Congress has interpreted it broadly, for example using it to pass the Civil Rights Act of 1964, which banned discrimination in hotels and restaurants because they serve interstate travelers, so the national government could regulate things that used to be left to the states."},
+  {id:"D",part:"D",label:"Part D",crit:"Describes a decision that limited national power, e.g., United States v. Lopez (1995): carrying a gun near a school is not economic activity, so the Gun-Free School Zones Act went beyond the commerce clause; or Printz v. United States (1997): the national government can’t force state officials to run federal background checks; or NFIB v. Sebelius (2012): Congress couldn’t take away all Medicaid funding from states that refused the expansion.",
+   accept:["United States v. Lopez (1995): the Court ruled that carrying a gun near a school is not interstate commerce, so the Gun-Free School Zones Act went beyond Congress’s commerce power."],
+   sample:"In United States v. Lopez (1995), the Court struck down the Gun-Free School Zones Act because having a gun near a school is not economic activity that substantially affects interstate commerce, so Congress had gone beyond its commerce clause power and left the issue to the states."}]},
 {id:"pres2",type:"Short answer",mins:15,title:"Presidential power and its limits",
  stim:"",
  lead:"Respond to A, B, and C below.",
@@ -888,6 +933,24 @@ const FRQS=[
    accept:["Presidents use executive orders to direct agencies and make policy without waiting for Congress to pass a law, which expands their power."],
    sample:"Presidents use executive agreements to make deals with foreign leaders without the two-thirds Senate approval that a treaty needs, and executive orders to direct how agencies carry out laws. Both let Presidents act on their own when Congress won’t, expanding presidential power beyond what Article II lists."}]},
 
+{id:"watergate",type:"Concept application",mins:20,title:"Watergate and the Senate investigation",
+ stim:`<p>During the 1972 presidential campaign, men connected to President Richard Nixon’s reelection committee were arrested breaking into the Democratic National Committee’s offices at the Watergate building, where they had gone to photograph documents and fix devices they had planted to listen in on phone calls.</p>
+ <p>In 1973, the Senate created a special committee to investigate the break-in, spying on political opponents, and whether White House officials tried to cover it up. The committee held televised hearings and could issue subpoenas ordering people to testify or turn over evidence. When it learned that Nixon secretly recorded conversations in the Oval Office, the committee subpoenaed the tapes. Nixon refused, arguing that a President must be able to keep his conversations with advisers confidential.</p>`,
+ lead:"After reading the scenario, respond to A, B, and C below.",
+ parts:[
+  {id:"A",ask:"Describe the congressional power the Senate was using in the scenario."},
+  {id:"B",ask:"Explain why the framers of the Constitution gave Congress this power."},
+  {id:"C",ask:"Identify a constitutional principle that supports President Nixon’s refusal to hand over the tapes, and explain how the argument in Federalist No. 70 supports his position."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Describes congressional oversight (the investigative power): Congress can hold hearings, investigate the executive branch, and subpoena witnesses and documents to find out how laws are being carried out and whether officials are abusing power.",
+   accept:["Oversight: Congress can investigate the executive branch by holding hearings and issuing subpoenas for testimony and evidence."],
+   sample:"The Senate was using its oversight power. Congress can investigate the executive branch by holding hearings and issuing subpoenas that require officials to testify or turn over evidence, so it can find out whether laws are being followed and whether officials are abusing their power."},
+  {id:"B",part:"B",label:"Part B",crit:"Explains that the framers wanted checks and balances so no branch could abuse its power (e.g., Federalist No. 51: “ambition must be made to counteract ambition”); oversight lets Congress hold the executive accountable, uncover wrongdoing, and decide whether to change laws, cut funding, or impeach.",
+   accept:["The framers created checks and balances so one branch could stop another from abusing power, and investigating the executive lets Congress hold the President accountable and decide whether to pass laws or impeach."],
+   sample:"The framers feared that any branch with unchecked power could become tyrannical, so they built in checks and balances. As Madison argued in Federalist No. 51, each branch needs ways to resist the others. Investigating the executive lets Congress uncover abuses like the Watergate cover-up and decide whether to pass new laws, cut funding, or impeach."},
+  {id:"C",part:"C",label:"Part C",crit:"Identifies separation of powers or executive privilege AND explains Federalist No. 70: Hamilton argued for an energetic, single executive who can act with “decision, activity, secrecy, and dispatch,” so keeping advisers’ conversations confidential lets the President get honest advice and act quickly without interference from Congress.",
+   accept:["Executive privilege (separation of powers): Federalist No. 70 says a single, energetic President needs secrecy and quick action, so keeping conversations with advisers confidential lets him get honest advice without Congress interfering."],
+   sample:"Separation of powers supports Nixon’s refusal, through the idea of executive privilege: one branch shouldn’t be able to force another to reveal its private deliberations. In Federalist No. 70, Hamilton argued for an energetic executive led by one person who can act with secrecy and speed. Keeping conversations with advisers confidential lets the President get honest advice and act decisively without Congress interfering."}]},
 {id:"veto",type:"Concept application",mins:20,title:"A minimum wage bill and a veto",
  stim:`<p>Suppose the House passes a bill to raise the federal minimum wage. In the Senate, members of the minority party use unlimited debate to block a vote. After weeks of negotiation, 61 senators vote to end debate, and the bill passes the Senate.</p>
  <p>The President, who belongs to the party that controls neither chamber of Congress, vetoes the bill, saying it will hurt small businesses. Leaders in Congress announce they will try to make the bill a law anyway.</p>`,
@@ -907,6 +970,28 @@ const FRQS=[
    accept:["Because the other party controls Congress, it passes bills like this one that the President opposes, so the President uses the veto more, and the two branches are more likely to be gridlocked."],
    sample:"In divided government, the party that controls Congress has different priorities from the President. That’s why Congress passed a minimum wage increase the President opposed, and the President responded with a veto. This kind of partisan conflict makes gridlock more likely, since neither side can easily get its agenda passed."}]},
 
+{id:"bills",type:"Quantitative analysis",mins:20,title:"Bills introduced vs. laws passed",
+ stim:`<figure class="qa"><figcaption><b>Bills introduced and laws enacted, by two-year Congress</b><span>Hypothetical data for practice</span></figcaption>
+ <table class="qa-table"><thead><tr><th>Congress</th><th>Bills introduced</th><th>Laws enacted</th></tr></thead><tbody>
+ ${[["2011–2012","10,400","280"],["2013–2014","9,000","300"],["2015–2016","10,300","330"],["2017–2018","13,200","440"],["2019–2020","15,700","340"],["2021–2022","17,300","360"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+ </tbody></table></figure>`,
+ lead:"Use the table to answer A, B, C, and D.",
+ parts:[
+  {id:"A",ask:"Identify the two-year Congress in which the most laws were enacted."},
+  {id:"B",ask:"Describe a trend in the number of bills introduced."},
+  {id:"C",ask:"Draw a conclusion about why only a small percentage of bills become law."},
+  {id:"D",ask:"Explain why members of Congress introduce many bills that are unlikely to become law."}],
+ points:[
+  {id:"A",part:"A",label:"Part A",crit:"Identifies 2017–2018.",accept:["2017–2018"],sample:"2017–2018."},
+  {id:"B",part:"B",label:"Part B",crit:"Describes an accurate trend: the number of bills introduced generally increased (from about 10,400 in 2011–2012 to 17,300 in 2021–2022, after a dip in 2013–2014), while laws enacted stayed roughly the same, so the share of bills that became law shrank.",
+   accept:["The number of bills introduced mostly went up, from 10,400 to 17,300, while the number of laws enacted stayed about the same."],
+   sample:"The number of bills introduced generally increased, from about 10,400 in 2011–2012 to 17,300 in 2021–2022, even though it dipped in 2013–2014. The number of laws enacted stayed about the same, so a smaller share of bills became law."},
+  {id:"C",part:"C",label:"Part C",crit:"Draws a reasonable conclusion tied to how a bill becomes law: most bills die in committee; a bill must pass both the House and Senate in identical form; the Senate filibuster means most bills need 60 votes for cloture; the President can veto; divided government or partisanship makes agreement harder.",
+   accept:["Most bills die in committee, and a bill has to pass both chambers in the same form and get past a Senate filibuster and a possible veto, so very few make it."],
+   sample:"Only about 2 to 3 percent of bills become law because the process has many veto points. Most bills die in committee, a bill has to pass both the House and Senate in the same form, it may need 60 votes to end a filibuster in the Senate, and the President can still veto it."},
+  {id:"D",part:"D",label:"Part D",crit:"Explains a reason tied to members’ goals: position-taking to show voters where they stand; credit claiming/responding to constituents or interest groups (delegate role) to help win reelection; or starting debate and setting the agenda for the future.",
+   accept:["Members introduce bills to take a position and show their constituents they are working on issues they care about, which helps them get reelected even if the bill doesn’t pass."],
+   sample:"Members introduce bills that probably won’t pass to take a public position on issues their constituents care about. This shows voters and interest groups that they are fighting for them, which helps them win reelection, and it can also start a debate that leads to a law later."}]},
 {id:"edu",type:"Concept application",mins:20,title:"A new President and the Department of Education",
  stim:`<p>Suppose a newly elected President promises to reduce federal involvement in schools. She appoints a new Secretary of Education, who orders the department to shrink several grant programs.</p>
  <p>Many career employees in the department, who have worked there through several administrations, keep processing grants under the old procedures, and the changes move slowly. Some staff point out that the current appropriations law still requires the money to be spent on those programs.</p>`,
@@ -999,7 +1084,21 @@ const FRQ_ANS={
 "hear.A":["2019–2020 (720 hearings)"],
 "hear.B":["Divided government had more oversight hearings than unified government","Every divided period had at least 610 hearings; every unified period had 430 or fewer"],
 "hear.C":["When the opposing party controls a chamber, it uses oversight to check and criticize the President’s agencies","A majority of the President’s own party has less reason to investigate its own administration","Oversight is partly political, rising with partisan conflict"],
-"hear.D":["Power of the purse: cut, increase, or restrict an agency’s funding in appropriations","Authorization bills: create, change, or end programs","Pass laws that narrow an agency’s discretion","Senate confirmation of agency heads","GAO investigations and audits"]
+"hear.D":["Power of the purse: cut, increase, or restrict an agency’s funding in appropriations","Authorization bills: create, change, or end programs","Pass laws that narrow an agency’s discretion","Senate confirmation of agency heads","GAO investigations and audits"],
+"watergate.A":["Oversight: Congress investigates the executive branch","Holding hearings and issuing subpoenas for testimony and evidence","Investigative power to find out whether officials are abusing power"],
+"watergate.B":["Checks and balances so no branch can abuse its power","Federalist No. 51: ambition must be made to counteract ambition","Hold the executive accountable and uncover wrongdoing","Decide whether to pass new laws, cut funding, or impeach"],
+"watergate.C":["Executive privilege: the President can keep conversations with advisers confidential","Separation of powers: Congress can’t force the President to reveal private deliberations","Federalist No. 70: an energetic single executive needs secrecy and dispatch to act quickly","Confidentiality lets the President get honest advice"],
+"ada.A":["Unfunded mandate: a federal requirement states must follow without federal money to pay for it","A mandate states must obey whether or not they get federal funds"],
+"ada.B":["Supremacy clause: states must obey the mandate even without federal money","Congress sets the policy and states pay for it out of their own budgets","States lose control over their own buildings, services, and spending"],
+"ada.C":["Tenth Amendment: powers not delegated to the national government are reserved to the states","States could argue running their own buildings, services, and budgets is a reserved power","States could push for flexibility, waivers, or federal funding"],
+"natpower.A":["Necessary and proper (elastic) clause: Congress can make laws needed to carry out its enumerated powers","It gives Congress implied powers"],
+"natpower.B":["Congress could create a national bank as an implied power under the necessary and proper clause","Maryland could not tax the bank because of the supremacy clause","Federal law is supreme over state law"],
+"natpower.C":["Congress regulates interstate commerce and has read that power broadly","Civil Rights Act of 1964 banned discrimination in hotels and restaurants (Heart of Atlanta Motel)","Minimum wage and workplace laws","Federal drug laws (Gonzales v. Raich)"],
+"natpower.D":["United States v. Lopez (1995): a gun near a school is not interstate commerce, so the Gun-Free School Zones Act went beyond the commerce clause","Printz v. United States (1997): the national government can’t force state officials to run federal background checks","NFIB v. Sebelius (2012): Congress couldn’t take away all Medicaid funding from states that refused the expansion"],
+"bills.A":["2017–2018"],
+"bills.B":["Bills introduced generally increased, from 10,400 to 17,300","Laws enacted stayed about the same","The share of bills that became law got smaller"],
+"bills.C":["Most bills die in committee","A bill must pass both the House and Senate in identical form","The Senate filibuster means 60 votes for cloture","The President can veto bills","Divided government and partisanship make agreement harder"],
+"bills.D":["Position-taking: showing voters where they stand","Responding to constituents and interest groups (delegate role) to help win reelection","Credit claiming","Starting debate and setting the agenda for later"]
 };
 FRQS.forEach(f=>f.points.forEach(p=>{p.ans=FRQ_ANS[f.id+"."+p.id]||p.accept||[]}));
 
@@ -1550,7 +1649,7 @@ async function showCbPage(f){
 function fixB(f,r){const b1=r.points.find(x=>x.id==="B1"),b2=r.points.find(x=>x.id==="B2");if(b1&&b2&&b2.earned&&!b1.earned){b1.earned=true;b1.feedback=b1.feedback&&!/^You (did|didn)/.test(b1.feedback)?b1.feedback:"Earned along with Part B, point 2: your comparison describes the required case."}return r}
 const critShort=p=>p.ans&&p.ans.length?p.crit.replace(/\s*Acceptable[^:]{0,20}:[\s\S]*$/,""):p.crit;
 const accList=p=>p.ans&&p.ans.length?`<ul class="acc-l">${p.ans.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`:"";
-const fmtOf=f=>!f.stim?"No passage":/qa-chart/.test(f.stim)?"Chart":"Passage";
+const fmtOf=f=>!f.stim?"No passage":/qa-chart|qa-table/.test(f.stim)?"Chart":"Passage";
 const words=s=>(String(s).trim().match(/\S+/g)||[]).length;
 function saveFrqMissed(){store.set("mid-frqmissed",[...frqMissed]);saveMissed()}
 function ansOf(f){return Object.assign({},drafts[f.id]||{})}
