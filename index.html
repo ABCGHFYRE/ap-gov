@@ -1864,7 +1864,7 @@ function renderFrqResult(f){
       ${f.essay?f.sample:f.parts.map(p=>{const s=f.points.filter(x=>x.part===p.id).pop();return `<p><b>${p.id}.</b> ${esc(s.sample)}</p>`}).join("")}</details>
     ${f.sg?`<p class="cb-sg"><a href="${OFF_URL(f.sg)}" target="_blank" rel="noopener">Compare with College Board’s official scoring guide ↗</a></p>`:""}
     ${r.mode==="quick"?`<div class="qnote"><b>Quick grade.</b> ${r.busy?"The full grader is busy right now (it has a daily limit),":"The full grader couldn’t be reached on this network (VPNs, proxies, and some school Wi-Fi can block it),"} so this was scored automatically by matching your answer to the rubric’s acceptable answers. It’s rougher than the full grader: check the acceptable answers below, or grade again later or on another network.${r.why?`<details><summary>Details</summary><small>${esc(r.why)}</small></details>`:""}</div>`:""}
-    ${r.mode==="ai"?`<p class="small muted fnote">Grades are estimates. If one looks off, compare with the rubric or ask your teacher.</p>`:""}
+    ${r.mode==="ai"?`<p class="small muted fnote">Grades are estimates. If one looks off, compare with the rubric.</p>`:""}
     <div class="actions"><button class="btn quiet" id="r-list">All FRQs</button><div class="right">
       ${r.mode!=="self"?`<button class="btn ghost" id="r-self">Check with rubric</button>`:""}<button class="btn" id="r-rev">Revise my answer</button></div></div>`;
   countUp($("#f-n"),got);celebrate(pct);
