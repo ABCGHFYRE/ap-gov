@@ -1068,6 +1068,8 @@ function moveInd(instant){const t=document.querySelector('.tab[aria-selected="tr
   if(instant)tabInd.style.transition="none";tabInd.style.width=t.offsetWidth+"px";tabInd.style.transform=`translateX(${t.offsetLeft}px)`;
   if(instant){void tabInd.offsetWidth;tabInd.style.transition=""}}
 addEventListener("resize",()=>moveInd(true));
+// keep the highlight on its tab whenever tab sizes change (e.g. the Missed badge appearing, fonts loading)
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>moveInd(true));ro.observe($(".tabs"));document.querySelectorAll(".tab").forEach(t=>ro.observe(t))}
 const TABS=["guide","quiz","flash","sort","frq","missed"];
 function showTab(name){
   const changed=name!==active,dir=TABS.indexOf(name)-TABS.indexOf(active);active=name;
