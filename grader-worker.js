@@ -24,7 +24,24 @@ export default {
       new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method === "GET") return json(200, { ok: true, service: "ap-gov grader", keySet: !!env.GEMINI_KEY });
+    if (request.method === "GET") {
+      // ?pdf=ap25-frq-us-gov-pol-set-1 → relays that AP Gov free-response PDF live from College Board's
+      // own server (their server doesn't allow web pages to read it directly), so the site can show
+      // just the question's page. Nothing is stored here; only AP Gov FRQ PDFs are allowed.
+      const pdf = new URL(request.url).searchParams.get("pdf");
+      if (pdf !== null) {
+        if (!allowed) return json(403, { error: { message: "Only the AP Gov study site can use this" } });
+        if (!/^ap\d\d-frq-us-gov-pol(-set-\d)?$/.test(pdf)) return json(400, { error: { message: "Not an AP Gov FRQ PDF" } });
+        const upstream = await fetch(`https://apcentral.collegeboard.org/media/pdf/${pdf}.pdf`,
+          { cf: { cacheTtl: 86400, cacheEverything: true } });
+        if (!upstream.ok) return json(upstream.status, { error: { message: "College Board PDF unavailable" } });
+        const headers = new Headers(cors);
+        headers.set("Content-Type", "application/pdf");
+        headers.set("Cache-Control", "public, max-age=86400");
+        return new Response(upstream.body, { status: 200, headers });
+      }
+      return json(200, { ok: true, service: "ap-gov grader", keySet: !!env.GEMINI_KEY, pdf: true });
+    }
     if (request.method !== "POST") return json(405, { error: { message: "Use POST" } });
     if (!allowed) return json(403, { error: { message: "This grader only works from the AP Gov study site" } });
     if (!env.GEMINI_KEY) return json(500, { error: { message: "GEMINI_KEY secret is not set on the worker" } });

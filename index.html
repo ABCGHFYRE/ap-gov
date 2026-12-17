@@ -357,6 +357,16 @@ details.acc summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--
 .cb{margin:16px 0 0;display:grid;gap:8px}
 .cb-frame{height:min(78vh,860px);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:#525659}
 .cb-frame iframe{width:100%;height:100%;border:0;display:block}
+.cb-page{position:relative;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;min-height:220px}
+.cb-page.ready{min-height:0}
+.cb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cb-page canvas{display:block;width:100%;height:auto;max-width:none}
+.cb-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--muted);font-size:14px}
+.cb-load i{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:cbspin .8s linear infinite}
+@keyframes cbspin{to{transform:rotate(360deg)}}
+.cb-zoom{position:absolute;top:10px;right:10px;width:86px;padding:7px 0;border:0;border-radius:999px;background:rgba(20,32,58,.82);color:#fff;font:600 12.5px/1 var(--sans,inherit);cursor:pointer;backdrop-filter:blur(4px)}
+.cb-zoom:hover{background:rgba(20,32,58,.95)}
+@media (max-width:600px){.cb-zoom{top:6px;right:6px;width:auto;padding:5px 9px;font-size:11px;opacity:.85}}
 .cb-nopdf{padding:18px;border:1.5px dashed var(--line);border-radius:var(--r);display:grid;gap:10px;justify-items:start;background:var(--paper)}
 .cb-nopdf p{margin:0}
 .cb figcaption{font-size:12.5px;line-height:1.5;color:var(--muted)}
@@ -1481,6 +1491,50 @@ const OFRQS=[
 const OFF_URL=f=>`https://apcentral.collegeboard.org/media/pdf/${f}.pdf`;
 const offLabel=f=>`${f.year}${f.set?" "+f.set:""} · Question ${f.q}`;
 const pdfInline=()=>navigator.pdfViewerEnabled!==false&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+const cbFallback=f=>pdfInline()?`<div class="cb-frame"><iframe src="${OFF_URL(f.pdf)}#page=${f.page}&navpanes=0&view=FitH" title="College Board question, page ${f.page}"></iframe></div>`
+      :`<div class="cb-nopdf"><p>Your device can’t show the PDF inside this page.</p><a class="btn" href="${OFF_URL(f.pdf)}#page=${f.page}" target="_blank" rel="noopener">Open the question (page ${f.page}) ↗</a><p class="small muted">Read Question ${f.q} there, then come back to answer below.</p></div>`;
+// Show only the question's page: College Board's PDF is relayed live (their server blocks direct reads),
+// then just that one page is drawn. If anything fails, fall back to embedding their PDF.
+const PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/";
+let pdfLib=null;const pdfDocs={};
+function loadPdfLib(){return pdfLib||(pdfLib=import(PDFJS+"pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.mjs";return m}).catch(e=>{pdfLib=null;throw e}))}
+function loadCbPdf(name){
+  return pdfDocs[name]||(pdfDocs[name]=(async()=>{
+    if(!CFG.proxyUrl)throw new Error("no relay");
+    const [lib,res]=await Promise.all([loadPdfLib(),fetch(CFG.proxyUrl.replace(/\/?$/,"/")+"?pdf="+encodeURIComponent(name))]);
+    if(!res.ok||!/pdf/i.test(res.headers.get("Content-Type")||""))throw new Error("relay "+res.status);
+    return lib.getDocument({data:new Uint8Array(await res.arrayBuffer()),isEvalSupported:false}).promise;
+  })().catch(e=>{delete pdfDocs[name];throw e}));
+}
+async function showCbPage(f){
+  const box=$("#cb-page");if(!box)return;
+  let done=false;const fail=()=>{if(done||!box.isConnected)return;done=true;box.outerHTML=cbFallback(f)};
+  const timer=setTimeout(fail,15000);
+  try{
+    const page=await (await loadCbPdf(f.pdf)).getPage(f.page);
+    if(done||!box.isConnected)return;
+    clearTimeout(timer);done=true;
+    const cv=document.createElement("canvas");cv.setAttribute("role","img");
+    cv.setAttribute("aria-label",`College Board ${f.year} AP U.S. Government and Politics free-response question ${f.q}, page ${f.page}`);
+    const zoom=document.createElement("button");zoom.type="button";zoom.className="cb-zoom";zoom.textContent="Zoom in";
+    const sc=document.createElement("div");sc.className="cb-scroll";sc.append(cv);box.innerHTML="";box.append(sc,zoom);box.removeAttribute("aria-busy");box.classList.add("ready");
+    let lastW=0,task=null;
+    const draw=async()=>{
+      const w=sc.clientWidth*(box.classList.contains("zoomed")?2:1);if(!w||Math.abs(w-lastW)<2)return;lastW=w;
+      const base=page.getViewport({scale:1});
+      // draw sharper than the screen so pinch-zoom on phones stays readable
+      const px=Math.min(w*Math.max(devicePixelRatio||1,2),2400);
+      const vp=page.getViewport({scale:px/base.width});
+      const c2=document.createElement("canvas");c2.width=Math.round(vp.width);c2.height=Math.round(vp.height);
+      if(task)task.cancel();task=page.render({canvasContext:c2.getContext("2d"),viewport:vp});
+      try{await task.promise}catch(e){return}
+      cv.width=c2.width;cv.height=c2.height;cv.getContext("2d").drawImage(c2,0,0);cv.style.width=w+"px";
+    };
+    await draw();
+    zoom.addEventListener("click",()=>{const z=box.classList.toggle("zoomed");zoom.textContent=z?"Zoom out":"Zoom in";lastW=0;draw()});
+    const ro=new ResizeObserver(()=>{if(!box.isConnected)return ro.disconnect();clearTimeout(ro.t);ro.t=setTimeout(draw,150)});ro.observe(box);
+  }catch(e){clearTimeout(timer);fail()}
+}
 // SCOTUS comparison: explaining both cases (B2) includes describing the required case (B1)
 function fixB(f,r){const b1=r.points.find(x=>x.id==="B1"),b2=r.points.find(x=>x.id==="B2");if(b1&&b2&&b2.earned&&!b1.earned){b1.earned=true;b1.feedback=b1.feedback&&!/^You (did|didn)/.test(b1.feedback)?b1.feedback:"Earned along with Part B, point 2: your comparison describes the required case."}return r}
 const critShort=p=>p.ans&&p.ans.length?p.crit.replace(/\s*Acceptable[^:]{0,20}:[\s\S]*$/,""):p.crit;
@@ -1661,8 +1715,7 @@ function renderFrq(){
   const ans=ansOf(f),tot=f.points.length;
   P.innerHTML=`<button class="btn quiet back" id="f-back">← All FRQs</button>
     <p class="eyebrow">${f.pdf?esc(offLabel(f))+" · ":""}${esc(f.type)} · ${tot} points · about ${f.mins} minutes</p><h2 class="h2">${esc(f.title)}</h2>
-    ${f.pdf?`<figure class="cb">${pdfInline()?`<div class="cb-frame"><iframe src="${OFF_URL(f.pdf)}#page=${f.page}&navpanes=0&view=FitH" title="College Board question, page ${f.page}"></iframe></div>`
-      :`<div class="cb-nopdf"><p>Your device can’t show the PDF inside this page.</p><a class="btn" href="${OFF_URL(f.pdf)}#page=${f.page}" target="_blank" rel="noopener">Open the question (page ${f.page}) ↗</a><p class="small muted">Read Question ${f.q} there, then come back to answer below.</p></div>`}
+    ${f.pdf?`<figure class="cb"><div class="cb-page" id="cb-page" aria-busy="true"><div class="cb-load"><i></i>Loading the question from College Board…</div></div>
       <figcaption>Question: AP® United States Government and Politics ${f.year} Free-Response Questions${f.set?", "+f.set:""}, Question ${f.q} (page ${f.page}). © ${f.year} College Board. Shown from College Board’s website. <a href="${OFF_URL(f.pdf)}#page=${f.page}" target="_blank" rel="noopener">Open PDF ↗</a></figcaption></figure>`:""}
     ${f.stim?`<div class="stim">${f.stim}</div>`:""}${f.lead?`<p class="lead">${esc(f.lead)}</p>`:""}
     ${f.parts.map(p=>`<div class="fpart"><label for="fa-${p.id}">${f.pdf?`<b>Part ${p.id}</b>`:`${f.essay?"":`<b>${p.id}.</b> `}${esc(p.ask)}`}</label>
@@ -1677,7 +1730,7 @@ function renderFrq(){
     <div class="actions"><button class="btn quiet" id="f-self">Check with rubric</button>
       <div class="right">${aiReady()?`<button class="btn" id="f-ai">Grade</button>`:""}</div></div>
     `;
-  growBars(P);
+  growBars(P);if(f.pdf)showCbPage(f);
   $("#f-back").addEventListener("click",()=>{FQ.view="list";renderFrq()});
   P.querySelectorAll("textarea").forEach(t=>t.addEventListener("input",()=>{setDraft(f,t.dataset.p,t.value);$("#wc-"+t.dataset.p).textContent=words(t.value)+" words"}));
   const empty=()=>!f.parts.some(p=>(ans0()[p.id]||"").trim());
