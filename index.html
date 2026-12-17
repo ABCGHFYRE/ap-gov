@@ -1661,7 +1661,7 @@ function renderFrq(){
   const ans=ansOf(f),tot=f.points.length;
   P.innerHTML=`<button class="btn quiet back" id="f-back">← All FRQs</button>
     <p class="eyebrow">${f.pdf?esc(offLabel(f))+" · ":""}${esc(f.type)} · ${tot} points · about ${f.mins} minutes</p><h2 class="h2">${esc(f.title)}</h2>
-    ${f.pdf?`<figure class="cb">${pdfInline()?`<div class="cb-frame"><iframe src="${OFF_URL(f.pdf)}#page=${f.page}&view=FitH" title="College Board question, page ${f.page}"></iframe></div>`
+    ${f.pdf?`<figure class="cb">${pdfInline()?`<div class="cb-frame"><iframe src="${OFF_URL(f.pdf)}#page=${f.page}&navpanes=0&view=FitH" title="College Board question, page ${f.page}"></iframe></div>`
       :`<div class="cb-nopdf"><p>Your device can’t show the PDF inside this page.</p><a class="btn" href="${OFF_URL(f.pdf)}#page=${f.page}" target="_blank" rel="noopener">Open the question (page ${f.page}) ↗</a><p class="small muted">Read Question ${f.q} there, then come back to answer below.</p></div>`}
       <figcaption>Question: AP® United States Government and Politics ${f.year} Free-Response Questions${f.set?", "+f.set:""}, Question ${f.q} (page ${f.page}). © ${f.year} College Board. Shown from College Board’s website. <a href="${OFF_URL(f.pdf)}#page=${f.page}" target="_blank" rel="noopener">Open PDF ↗</a></figcaption></figure>`:""}
     ${f.stim?`<div class="stim">${f.stim}</div>`:""}${f.lead?`<p class="lead">${esc(f.lead)}</p>`:""}
